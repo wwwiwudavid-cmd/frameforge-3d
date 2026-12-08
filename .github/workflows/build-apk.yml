@@ -19,14 +19,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build the launcher icon and splash art
+      - name: Draw the launcher icon and splash art
         run: |
-          if python3 tools/make_icon.py; then
-            echo "icon drawn from source"
-          else
-            echo "python unavailable, falling back to the stored copy"
-            base64 -d art/icon.png.b64 > icon.png
-          fi
+          godot --headless --path . --script tools/make_icon.gd
           ls -la icon.png
           file icon.png
 
