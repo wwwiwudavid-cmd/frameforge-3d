@@ -516,7 +516,7 @@ func _on_press(pos: Vector2, idx: int) -> void:
 			mode = "orbit"
 	elif touch_pts.size() == 2:
 		mode = "pinch"
-		pinch_base = _pinch_dictance()
+		pinch_base = _pinch_distance()
 		if stroke_active:
 			_end_stroke()
 
