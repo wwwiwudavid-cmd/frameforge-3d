@@ -19,9 +19,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Restore the launcher icon and splash art
+      - name: Build the launcher icon and splash art
         run: |
-          base64 -d art/icon.png.b64 > icon.png
+          if python3 tools/make_icon.py; then
+            echo "icon drawn from source"
+          else
+            echo "python unavailable, falling back to the stored copy"
+            base64 -d art/icon.png.b64 > icon.png
+          fi
           ls -la icon.png
           file icon.png
 
