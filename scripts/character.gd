@@ -1,36 +1,47 @@
 extends Node3D
 
-# ForgeCharacter - a blocky R6-proportioned character built entirely in code.
-# Each limb is a joint (Node3D) with the mesh offset below the pivot, so
-# rotating the joint swings the limb from its shoulder or hip.
-# Every body part uses the paint shader, which lets the app paint directly in
-# 3D space (no UVs, no seams, no pinching at the poles).
+# ForgeCharacter - the chunky toy figure, built entirely in code.
+#
+# Joint pivots match the classic R6 layout (root, torso, head, two arms, two
+# legs) so rotating a joint swings the limb from its shoulder or hip.
+#
+# Painting is stored in the vertex colours of each part's geometry: the brush is
+# measured in 3D space, so strokes are seamless over round parts and away from
+# any UV seam or pole. Nothing here needs a big custom shader, which is what
+# keeps it working on old 32-bit phones.
+
+const MeshKit := preload("res://scripts/meshkit.gd")
 
 const PART_LIST := ["head", "torso", "armL", "armR", "legL", "legR"]
-const PAINT_SHADER := preload("res://shaders/paint.gdshader")
-const MAX_SEGMENTS := 96
+const SEGMENTS := 22
+const MAX_UNDO := 20
+
+const C_SKIN := Color("#f5cd30")
+const C_SHIRT := Color("#0d69ac")
+const C_PANTS := Color("#3b82f6")
+const C_SHOE := Color("#1e293b")
+const C_DARK := Color("#111318")
+const C_WHITE := Color("#ffffff")
 
 var is_ghost := false
-var ghost_color := Color(1.0, 0.32, 0.32, 0.32)
-
+var ghost_color := Color(1.0, 0.30, 0.34, 0.22)
 var smoothness := 3
 var hair := "spiky"
-var hair_color := Color(0.98, 0.78, 0.25)
+var hair_color := Color("#8b5a2b")
 var prop := "none"
 var paint_hardness := 0.9
-
-var body_color := Color(0.33, 0.62, 0.92)
-var skin_color := Color(0.98, 0.84, 0.46)
 
 var joints := {}
 var mesh_nodes := {}
 var materials := {}
 var specs := {}
-var paint_segments := {}
+var paint := {}
+var base_colors := {}
+var undo_stack: Array = []
 
-var face_root: Node3D
-var hair_root: Node3D
-var prop_root: Node3D
+var dirty := {}
+var detail_nodes: Array = []
+var detail_materials: Array = []
 
 
 func _ready() -> void:
@@ -44,130 +55,89 @@ func build() -> void:
 	mesh_nodes.clear()
 	materials.clear()
 	specs.clear()
-	paint_segments.clear()
+	paint.clear()
+	base_colors.clear()
+	undo_stack.clear()
+	dirty.clear()
+	detail_nodes.clear()
+	detail_materials.clear()
 
-	_add_limb("legL", Vector3(-0.5, 2.0, 0.0), Vector3(1.0, 2.0, 1.0), body_color)
-	_add_limb("legR", Vector3(0.5, 2.0, 0.0), Vector3(1.0, 2.0, 1.0), body_color)
-	_add_box("torso", Vector3(0.0, 2.0, 0.0), Vector3(2.0, 2.0, 1.0), Vector3(0.0, 1.0, 0.0), body_color)
-	_add_head()
-	_add_limb("armL", Vector3(-1.5, 4.0, 0.0), Vector3(1.0, 2.0, 1.0), body_color)
-	_add_limb("armR", Vector3(1.5, 4.0, 0.0), Vector3(1.0, 2.0, 1.0), body_color)
+	# --- skeleton -----------------------------------------------------------
+	var torso_j := _joint("torso", self, Vector3(0.0, 2.0, 0.0))
+	var head_j := _joint("head", torso_j, Vector3(0.0, 2.6, 0.0))
+	var arm_l := _joint("armL", torso_j, Vector3(-1.45, 2.0, 0.0))
+	var arm_r := _joint("armR", torso_j, Vector3(1.45, 2.0, 0.0))
+	var leg_l := _joint("legL", self, Vector3(-0.5, 2.0, 0.0))
+	var leg_r := _joint("legR", self, Vector3(0.5, 2.0, 0.0))
 
-	_rebuild_face()
-	_rebuild_hair()
-	_rebuild_prop()
+	# --- paintable parts ---------------------------------------------------
+	_add_part("torso", torso_j, Vector3(2.0, 2.0, 1.0), Vector3(0.0, 1.0, 0.0), C_SHIRT)
+	_add_part("head", head_j, Vector3(1.34, 1.3, 1.34), Vector3.ZERO, C_SKIN)
+	_add_part("armL", arm_l, Vector3(0.86, 2.0, 0.94), Vector3(0.0, -1.0, 0.0), C_SKIN)
+	_add_part("armR", arm_r, Vector3(0.86, 2.0, 0.94), Vector3(0.0, -1.0, 0.0), C_SKIN)
+	_add_part("legL", leg_l, Vector3(0.95, 2.0, 1.0), Vector3(0.0, -1.0, 0.0), C_PANTS)
+	_add_part("legR", leg_r, Vector3(0.95, 2.0, 1.0), Vector3(0.0, -1.0, 0.0), C_PANTS)
+
+	_rebuild_details()
 
 
 # --- materials -------------------------------------------------------------
 
-func _zero_vec3() -> PackedVector3Array:
-	var a := PackedVector3Array()
-	a.resize(MAX_SEGMENTS)
-	return a
-
-
-func _zero_vec2() -> PackedVector2Array:
-	var a := PackedVector2Array()
-	a.resize(MAX_SEGMENTS)
-	return a
-
-
-func _zero_col() -> PackedColorArray:
-	var a := PackedColorArray()
-	a.resize(MAX_SEGMENTS)
-	return a
-
-
 func _make_color_material(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.6
+	m.metallic = 0.0
 	if is_ghost:
-		m.albedo_color = ghost_color
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	else:
-		m.albedo_color = c
-		m.roughness = 0.55
-		m.metallic = 0.0
+		m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	return m
 
 
-func _make_part_material(c: Color) -> Material:
+func _make_part_material() -> StandardMaterial3D:
 	if is_ghost:
-		return _make_color_material(c)
-	var sm := ShaderMaterial.new()
-	sm.shader = PAINT_SHADER
-	sm.set_shader_parameter("base_color", c)
-	sm.set_shader_parameter("hardness", paint_hardness)
-	sm.set_shader_parameter("seg_count", 0)
-	sm.set_shader_parameter("seg_a", _zero_vec3())
-	sm.set_shader_parameter("seg_b", _zero_vec3())
-	sm.set_shader_parameter("seg_r", _zero_vec2())
-	sm.set_shader_parameter("seg_col", _zero_col())
-	return sm
+		return _make_color_material(ghost_color)
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 0.62
+	m.metallic = 0.0
+	m.cull_mode = BaseMaterial3D.CULL_BACK
+	return m
 
 
 # --- construction ----------------------------------------------------------
 
-func _new_joint(part: String, pos: Vector3) -> Node3D:
+func _joint(part: String, parent: Node3D, pos: Vector3) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.name = part
 	pivot.position = pos
-	add_child(pivot)
+	parent.add_child(pivot)
 	joints[part] = pivot
 	return pivot
 
 
-func _new_mesh(parent: Node3D, part: String, offset: Vector3, color: Color) -> MeshInstance3D:
+func _roundness(part: String = "") -> float:
+	var r := clampf(float(smoothness) / 5.0, 0.0, 1.0) * 0.85
+	if part == "head":
+		r += 0.12
+	return clampf(r, 0.0, 1.0)
+
+
+func _add_part(part: String, joint: Node3D, size: Vector3, offset: Vector3, color: Color) -> void:
 	var mi := MeshInstance3D.new()
-	mi.name = part + "_mesh"
+	mi.name = part
 	mi.position = offset
-	parent.add_child(mi)
+	joint.add_child(mi)
 	mesh_nodes[part] = mi
-	materials[part] = _make_part_material(color)
+	specs[part] = {"size": size, "offset": offset}
+	base_colors[part] = color
+	materials[part] = _make_part_material()
 	mi.material_override = materials[part]
-	return mi
-
-
-func _add_collider(parent: Node3D, part: String, offset: Vector3, size: Vector3) -> void:
-	if is_ghost:
-		return
-	var body := StaticBody3D.new()
-	body.name = part + "_body"
-	body.set_meta("part", part)
-	var cs := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = size * 0.94
-	cs.shape = shape
-	cs.position = offset
-	body.add_child(cs)
-	parent.add_child(body)
-
-
-func _add_box(part: String, pivot_pos: Vector3, size: Vector3, offset: Vector3, color: Color) -> void:
-	var pivot := _new_joint(part, pivot_pos)
-	_new_mesh(pivot, part, offset, color)
-	specs[part] = {"size": size, "kind": "box"}
 	_apply_mesh(part)
-	_add_collider(pivot, part, offset, size)
-
-
-func _add_limb(part: String, pivot_pos: Vector3, size: Vector3, color: Color) -> void:
-	var pivot := _new_joint(part, pivot_pos)
-	var offset := Vector3(0.0, -size.y * 0.5, 0.0)
-	_new_mesh(pivot, part, offset, color)
-	specs[part] = {"size": size, "kind": "limb"}
-	_apply_mesh(part)
-	_add_collider(pivot, part, offset, size)
-
-
-func _add_head() -> void:
-	var pivot := _new_joint("head", Vector3(0.0, 4.0, 0.0))
-	var size := Vector3(1.25, 1.25, 1.25)
-	_new_mesh(pivot, "head", Vector3(0.0, 0.65, 0.0), skin_color)
-	specs["head"] = {"size": size, "kind": "head"}
-	_apply_mesh("head")
-	_add_collider(pivot, "head", Vector3(0.0, 0.65, 0.0), size)
+	_add_collider(joint, part, offset, size)
 
 
 func _apply_mesh(part: String) -> void:
@@ -175,260 +145,340 @@ func _apply_mesh(part: String) -> void:
 		return
 	var spec: Dictionary = specs[part]
 	var size: Vector3 = spec["size"]
-	var kind: String = spec["kind"]
-	var mi: MeshInstance3D = mesh_nodes[part]
-
-	if kind == "head":
-		var sphere := SphereMesh.new()
-		sphere.radius = size.x * 0.5
-		sphere.height = size.y
-		sphere.radial_segments = 12 + smoothness * 6
-		sphere.rings = 6 + smoothness * 3
-		mi.mesh = sphere
-	elif kind == "limb" and smoothness > 0:
-		var caps := CapsuleMesh.new()
-		caps.radius = min(size.x, size.z) * 0.5
-		caps.height = max(size.y, caps.radius * 2.0)
-		caps.radial_segments = 6 + smoothness * 4
-		caps.rings = 2 + smoothness * 2
-		mi.mesh = caps
+	var data: Dictionary = MeshKit.rounded_box(size, _roundness(part), SEGMENTS, base_colors[part])
+	var verts: PackedVector3Array = data["vertices"]
+	var old = paint.get(part, null)
+	if old != null and (old["colors"] as PackedColorArray).size() == verts.size():
+		# keep the art when only the roundness changed
+		data["colors"] = old["colors"]
+		data["mask"] = old["mask"]
 	else:
-		var box := BoxMesh.new()
-		box.size = size
-		mi.mesh = box
+		var mask := PackedFloat32Array()
+		mask.resize(verts.size())
+		data["mask"] = mask
+	data["mesh"] = null
+	paint[part] = data
+	_upload(part)
 
 
-func _rebuild_face() -> void:
-	if face_root != null and is_instance_valid(face_root):
-		face_root.queue_free()
+func _upload(part: String) -> void:
+	var d = paint.get(part, null)
+	if d == null or not mesh_nodes.has(part):
+		return
+	d["arrays"][Mesh.ARRAY_COLOR] = d["colors"]
+	var mi: MeshInstance3D = mesh_nodes[part]
+	var mesh = d.get("mesh", null)
+	if mesh == null:
+		mesh = MeshKit.build_mesh(d["arrays"])
+		d["mesh"] = mesh
+		mi.mesh = mesh
+	else:
+		mesh.clear_surfaces()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, d["arrays"])
+
+
+func _add_collider(joint: Node3D, part: String, offset: Vector3, size: Vector3) -> void:
+	if is_ghost:
+		return
+	var body := StaticBody3D.new()
+	body.name = part + "_body"
+	body.set_meta("part", part)
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size * 0.96
+	cs.shape = shape
+	cs.position = offset
+	body.add_child(cs)
+	joint.add_child(body)
+
+
+func _add_detail(parent: Node3D, data: Dictionary, pos: Vector3, color: Color, scale_v: Vector3 = Vector3.ONE) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var mat := _make_color_material(color)
+	detail_materials.append(mat)
+	mi.mesh = MeshKit.build_mesh(data["arrays"])
+	mi.material_override = mat
+	mi.position = pos
+	mi.scale = scale_v
+	parent.add_child(mi)
+	detail_nodes.append(mi)
+	return mi
+
+
+func _rebuild_details() -> void:
+	for n in detail_nodes:
+		if is_instance_valid(n):
+			n.queue_free()
+	detail_nodes.clear()
+	detail_materials.clear()
 	if not joints.has("head"):
 		return
-	face_root = Node3D.new()
-	face_root.name = "face"
-	joints["head"].add_child(face_root)
 
-	var eye_mat := _make_color_material(Color(0.08, 0.09, 0.12))
+	var torso_j: Node3D = joints["torso"]
+	var head_j: Node3D = joints["head"]
+	var arm_r: Node3D = joints["armR"]
+
+	if not is_ghost:
+		# shirt stripe down the front
+		_add_detail(torso_j, MeshKit.rounded_box(Vector3(0.26, 1.7, 0.14), 0.5, 8, C_WHITE),
+			Vector3(0.0, 1.0, 0.48), C_WHITE)
+
+	# hands and shoes
+	for arm in ["armL", "armR"]:
+		if joints.has(arm):
+			_add_detail(joints[arm], MeshKit.ball(0.27, 14, 10, C_SKIN), Vector3(0.0, -2.05, 0.0), C_SKIN,
+				Vector3(1.0, 0.95, 1.0))
+	for leg in ["legL", "legR"]:
+		if joints.has(leg):
+			_add_detail(joints[leg], MeshKit.rounded_box(Vector3(0.98, 0.38, 1.18), 0.45, 10, C_SHOE),
+				Vector3(0.0, -1.83, 0.07), C_SHOE)
+
+	# face - the head front surface is at z = 0.67, so everything sits proud of it
+	var eye := MeshKit.ball(0.105, 12, 8, C_DARK)
+	var glint := MeshKit.ball(0.032, 8, 6, C_WHITE)
 	for sx in [-1.0, 1.0]:
-		var eye := MeshInstance3D.new()
-		var em := BoxMesh.new()
-		em.size = Vector3(0.15, 0.22, 0.10)
-		eye.mesh = em
-		eye.material_override = eye_mat
-		eye.position = Vector3(0.22 * sx, 0.82, 0.56)
-		face_root.add_child(eye)
+		_add_detail(head_j, eye, Vector3(0.23 * sx, 0.12, 0.63), C_DARK, Vector3(1.0, 1.25, 0.6))
+		_add_detail(head_j, glint, Vector3(0.2 * sx, 0.18, 0.69), C_WHITE)
+	# smile made of three dots
+	var smile := MeshKit.ball(0.058, 10, 8, C_DARK)
+	_add_detail(head_j, smile, Vector3(-0.115, -0.13, 0.655), C_DARK)
+	_add_detail(head_j, smile, Vector3(0.0, -0.185, 0.66), C_DARK)
+	_add_detail(head_j, smile, Vector3(0.115, -0.13, 0.655), C_DARK)
+	var blush := MeshKit.ball(0.12, 10, 8, Color("#f87171"))
+	for sx in [-1.0, 1.0]:
+		_add_detail(head_j, blush, Vector3(0.44 * sx, -0.04, 0.6), Color("#f87171"), Vector3(1.0, 0.72, 0.45))
 
-	var mouth := MeshInstance3D.new()
-	var mm := BoxMesh.new()
-	mm.size = Vector3(0.36, 0.08, 0.10)
-	mouth.mesh = mm
-	mouth.material_override = eye_mat
-	mouth.position = Vector3(0.0, 0.48, 0.56)
-	face_root.add_child(mouth)
+	_rebuild_hair()
+	_rebuild_prop()
 
 
 func _rebuild_hair() -> void:
-	if hair_root != null and is_instance_valid(hair_root):
-		hair_root.queue_free()
-	if not joints.has("head"):
+	for n in detail_nodes.duplicate():
+		if is_instance_valid(n) and n.has_meta("hair"):
+			n.queue_free()
+			detail_nodes.erase(n)
+	if not joints.has("head") or hair == "none":
 		return
-	hair_root = Node3D.new()
-	hair_root.name = "hair"
-	hair_root.position = Vector3(0.0, 0.65, 0.0)
-	joints["head"].add_child(hair_root)
-
-	if hair == "none":
-		return
-
+	var head_j: Node3D = joints["head"]
 	var mat := _make_color_material(hair_color)
+	detail_materials.append(mat)
+
+	var cap := MeshInstance3D.new()
+	cap.set_meta("hair", true)
+	cap.mesh = MeshKit.build_mesh(MeshKit.ball(0.74, 18, 12, hair_color)["arrays"])
+	cap.material_override = mat
+	cap.position = Vector3(0.0, 0.66, -0.02)
+	cap.scale = Vector3(1.05, 0.5, 1.05)
+	head_j.add_child(cap)
+	detail_nodes.append(cap)
 
 	if hair == "spiky":
-		for i in 6:
-			var spike := MeshInstance3D.new()
-			var cm := CylinderMesh.new()
-			cm.top_radius = 0.0
-			cm.bottom_radius = 0.2
-			cm.height = 0.55
-			cm.radial_segments = 8
-			cm.rings = 1
-			spike.mesh = cm
-			spike.material_override = mat
-			var a := TAU * float(i) / 6.0
-			spike.position = Vector3(cos(a) * 0.28, 0.55, sin(a) * 0.28)
-			spike.rotation = Vector3(cos(a) * 0.35, 0.0, -sin(a) * 0.35)
-			hair_root.add_child(spike)
-		var top := MeshInstance3D.new()
-		var tm := CylinderMesh.new()
-		tm.top_radius = 0.0
-		tm.bottom_radius = 0.26
-		tm.height = 0.5
-		tm.radial_segments = 8
-		tm.rings = 1
-		top.mesh = tm
-		top.material_override = mat
-		top.position = Vector3(0.0, 0.72, 0.0)
-		hair_root.add_child(top)
+		var spike := MeshKit.cone(0.2, 0.58, hair_color)
+		for i in 7:
+			var a := TAU * float(i) / 7.0
+			var s := MeshInstance3D.new()
+			s.set_meta("hair", true)
+			s.mesh = MeshKit.build_mesh(spike["arrays"])
+			s.material_override = mat
+			s.position = Vector3(cos(a) * 0.3, 0.84, sin(a) * 0.3)
+			s.rotation = Vector3(cos(a) * 0.45, 0.0, -sin(a) * 0.45)
+			head_j.add_child(s)
+			detail_nodes.append(s)
 	elif hair == "bob":
-		var cap := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.62
-		cm.bottom_radius = 0.72
-		cm.height = 0.55
-		cm.radial_segments = 18
-		cm.rings = 1
-		cap.mesh = cm
-		cap.material_override = mat
-		cap.position = Vector3(0.0, 0.35, 0.0)
-		hair_root.add_child(cap)
+		for sx in [-1.0, 1.0]:
+			var side := MeshInstance3D.new()
+			side.set_meta("hair", true)
+			side.mesh = MeshKit.build_mesh(MeshKit.ball(0.32, 14, 10, hair_color)["arrays"])
+			side.material_override = mat
+			side.position = Vector3(0.55 * sx, -0.12, 0.02)
+			side.scale = Vector3(0.75, 1.2, 0.9)
+			head_j.add_child(side)
+			detail_nodes.append(side)
 	elif hair == "bun":
 		var bun := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = 0.3
-		sm.height = 0.6
-		sm.radial_segments = 16
-		sm.rings = 8
-		bun.mesh = sm
+		bun.set_meta("hair", true)
+		bun.mesh = MeshKit.build_mesh(MeshKit.ball(0.28, 14, 10, hair_color)["arrays"])
 		bun.material_override = mat
-		bun.position = Vector3(0.0, 0.72, -0.12)
-		hair_root.add_child(bun)
+		bun.position = Vector3(0.0, 0.62, -0.55)
+		head_j.add_child(bun)
+		detail_nodes.append(bun)
 
 
 func _rebuild_prop() -> void:
-	if prop_root != null and is_instance_valid(prop_root):
-		prop_root.queue_free()
-	prop_root = Node3D.new()
-	prop_root.name = "prop"
+	for n in detail_nodes.duplicate():
+		if is_instance_valid(n) and n.has_meta("prop"):
+			n.queue_free()
+			detail_nodes.erase(n)
+	if prop == "none" or not joints.has("head"):
+		return
+	var head_j: Node3D = joints["head"]
+	var arm_r: Node3D = joints["armR"]
 
-	if prop == "hat" and joints.has("head"):
-		prop_root.position = Vector3(0.0, 0.65, 0.0)
-		joints["head"].add_child(prop_root)
+	if prop == "hat":
 		var hat := MeshInstance3D.new()
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = 0.62
-		cone.height = 1.0
-		cone.radial_segments = 14
-		cone.rings = 1
-		hat.mesh = cone
-		hat.material_override = _make_color_material(Color(0.35, 0.25, 0.65))
-		hat.position = Vector3(0.0, 1.0, 0.0)
-		prop_root.add_child(hat)
+		hat.set_meta("prop", true)
+		hat.mesh = MeshKit.build_mesh(MeshKit.cone(0.55, 0.95, Color("#7c3aed"))["arrays"])
+		hat.material_override = _make_color_material(Color("#7c3aed"))
+		detail_materials.append(hat.material_override)
+		hat.position = Vector3(0.0, 0.95, 0.0)
+		head_j.add_child(hat)
+		detail_nodes.append(hat)
 		return
-
-	if not joints.has("armR"):
-		return
-	prop_root.position = Vector3(0.0, -2.0, 0.0)
-	joints["armR"].add_child(prop_root)
 
 	if prop == "sword":
-		var blade := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.14, 1.5, 0.14)
-		blade.mesh = bm
-		blade.material_override = _make_color_material(Color(0.82, 0.86, 0.95))
-		blade.position = Vector3(0.0, 0.95, 0.0)
-		prop_root.add_child(blade)
-		var guard := MeshInstance3D.new()
-		var gm := BoxMesh.new()
-		gm.size = Vector3(0.6, 0.12, 0.18)
-		guard.mesh = gm
-		guard.material_override = _make_color_material(Color(0.55, 0.36, 0.18))
-		guard.position = Vector3(0.0, 0.3, 0.0)
-		prop_root.add_child(guard)
+		for info in [
+			{"data": MeshKit.rounded_box(Vector3(0.13, 1.5, 0.13), 0.5, 8, Color("#cbd5e1")),
+				"pos": Vector3(0.0, -2.6, 0.0), "col": Color("#cbd5e1")},
+			{"data": MeshKit.rounded_box(Vector3(0.62, 0.14, 0.2), 0.5, 8, Color("#8b5a2b")),
+				"pos": Vector3(0.0, -3.3, 0.0), "col": Color("#8b5a2b")},
+		]:
+			var mi := MeshInstance3D.new()
+			mi.set_meta("prop", true)
+			mi.mesh = MeshKit.build_mesh(info["data"]["arrays"])
+			mi.material_override = _make_color_material(info["col"])
+			detail_materials.append(mi.material_override)
+			mi.position = info["pos"]
+			arm_r.add_child(mi)
+			detail_nodes.append(mi)
 	elif prop == "ball":
 		var ball := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = 0.34
-		sm.height = 0.68
-		sm.radial_segments = 18
-		sm.rings = 10
-		ball.mesh = sm
-		ball.material_override = _make_color_material(Color(0.95, 0.55, 0.2))
-		ball.position = Vector3(0.0, -0.4, 0.0)
-		prop_root.add_child(ball)
+		ball.set_meta("prop", true)
+		ball.mesh = MeshKit.build_mesh(MeshKit.ball(0.32, 16, 12, Color("#fb923c"))["arrays"])
+		ball.material_override = _make_color_material(Color("#fb923c"))
+		detail_materials.append(ball.material_override)
+		ball.position = Vector3(0.0, -2.4, 0.0)
+		arm_r.add_child(ball)
+		detail_nodes.append(ball)
 
 
 # --- painting --------------------------------------------------------------
 
-func paint_segment(part: String, a: Vector3, b: Vector3, ra: float, rb: float, col: Color) -> bool:
-	if is_ghost or not materials.has(part):
-		return false
-	var mat = materials[part]
-	if not (mat is ShaderMaterial):
-		return false
-	var arr: Array = paint_segments.get(part, [])
-	var merged := false
-	if arr.size() > 0:
-		var last: Dictionary = arr[arr.size() - 1]
-		var dir_old: Vector3 = (last["b"] - last["a"]).normalized()
-		var dir_new: Vector3 = (b - a).normalized()
-		if dir_old.dot(dir_new) > 0.92 and bool(last["color"] == col):
-			last["b"] = b
-			last["rb"] = rb
-			arr[arr.size() - 1] = last
-			merged = true
-	if not merged:
-		if arr.size() >= MAX_SEGMENTS:
-			return false
-		arr.append({"a": a, "b": b, "ra": ra, "rb": rb, "color": col})
-	paint_segments[part] = arr
-	_upload_paint(part)
-	return true
-
-
-func _upload_paint(part: String) -> void:
-	var mat = materials.get(part)
-	if not (mat is ShaderMaterial):
+func _process(_delta: float) -> void:
+	if dirty.is_empty():
 		return
-	var arr: Array = paint_segments.get(part, [])
-	var sa := _zero_vec3()
-	var sb := _zero_vec3()
-	var sr := _zero_vec2()
-	var sc := _zero_col()
-	for i in arr.size():
-		var s: Dictionary = arr[i]
-		sa[i] = s["a"]
-		sb[i] = s["b"]
-		sr[i] = Vector2(float(s["ra"]), float(s["rb"]))
-		sc[i] = s["color"]
-	var sm: ShaderMaterial = mat
-	sm.set_shader_parameter("seg_a", sa)
-	sm.set_shader_parameter("seg_b", sb)
-	sm.set_shader_parameter("seg_r", sr)
-	sm.set_shader_parameter("seg_col", sc)
-	sm.set_shader_parameter("seg_count", arr.size())
+	for part in dirty.keys():
+		_upload(part)
+	dirty.clear()
 
 
-func paint_undo(part: String) -> bool:
-	var arr: Array = paint_segments.get(part, [])
-	if arr.is_empty():
+func begin_stroke(part: String) -> void:
+	if is_ghost or not paint.has(part):
+		return
+	var d: Dictionary = paint[part]
+	undo_stack.push_back({
+		"part": part,
+		"colors": (d["colors"] as PackedColorArray).duplicate(),
+		"mask": (d["mask"] as PackedFloat32Array).duplicate(),
+	})
+	if undo_stack.size() > MAX_UNDO:
+		undo_stack.pop_front()
+
+
+func paint_segment(part: String, a: Vector3, b: Vector3, ra: float, rb: float, col: Color) -> bool:
+	if is_ghost or not paint.has(part):
 		return false
-	arr.remove_at(arr.size() - 1)
-	paint_segments[part] = arr
-	_upload_paint(part)
+	var d: Dictionary = paint[part]
+	var verts: PackedVector3Array = d["vertices"]
+	var cols: PackedColorArray = d["colors"]
+	var mask: PackedFloat32Array = d["mask"]
+	var ba: Vector3 = b - a
+	var l2: float = maxf(ba.length_squared(), 0.000001)
+	# "edge" is the share of the brush radius that fades out. A dip pen is
+	# almost solid all the way to its rim, an airbrush fades from the middle.
+	var edge: float = lerpf(0.8, 0.03, clampf(paint_hardness, 0.0, 1.0))
+	var alpha: float = clampf(col.a, 0.0, 1.0)
+	# cheap bounding-sphere reject keeps a stroke light on a slow phone
+	var mid: Vector3 = (a + b) * 0.5
+	var reach: float = maxf(ra, rb) + ba.length() * 0.5
+	var lim: float = reach * reach
+	var changed := false
+	for i in verts.size():
+		var dv: Vector3 = verts[i] - mid
+		if dv.length_squared() > lim:
+			continue
+		var pa: Vector3 = verts[i] - a
+		var h: float = clampf(pa.dot(ba) / l2, 0.0, 1.0)
+		var rr: float = lerpf(ra, rb, h)
+		if rr <= 0.0001:
+			continue
+		var dist: float = (pa - ba * h).length()
+		if dist >= rr:
+			continue
+		var t: float = 1.0 - dist / rr
+		var m: float = 1.0 if t >= edge else smoothstep(0.0, edge, t)
+		m = clampf(m * alpha, 0.0, 1.0)
+		if m <= 0.004:
+			continue
+		var c: Color = cols[i]
+		cols[i] = Color(
+			lerpf(c.r, col.r, m),
+			lerpf(c.g, col.g, m),
+			lerpf(c.b, col.b, m),
+			1.0)
+		mask[i] = maxf(mask[i], m)
+		changed = true
+	if not changed:
+		# a brush smaller than the gaps between vertices should still leave a
+		# dot: colour the single nearest vertex solidly.
+		var best := -1
+		var best_d := 0.0
+		var reach2: float = maxf(reach * 2.4, 0.05)
+		for i in verts.size():
+			var d2: float = (verts[i] - mid).length_squared()
+			if d2 <= reach2 * reach2 and (best < 0 or d2 < best_d):
+				best = i
+				best_d = d2
+		if best >= 0:
+			cols[best] = Color(col.r, col.g, col.b, 1.0)
+			mask[best] = 1.0
+			changed = true
+	if changed:
+		d["colors"] = cols
+		d["mask"] = mask
+		dirty[part] = true
+	return changed
+
+
+func paint_undo() -> bool:
+	if undo_stack.is_empty():
+		return false
+	var e: Dictionary = undo_stack.pop_back()
+	var part: String = e["part"]
+	if not paint.has(part):
+		return false
+	var d: Dictionary = paint[part]
+	d["colors"] = e["colors"]
+	d["mask"] = e["mask"]
+	dirty[part] = true
 	return true
+
+
+func undo_count() -> int:
+	return undo_stack.size()
 
 
 func paint_clear() -> void:
 	for part in PART_LIST:
-		if not materials.has(part):
+		if not paint.has(part):
 			continue
-		paint_segments[part] = []
-		_upload_paint(part)
+		begin_stroke(part)
+		var d: Dictionary = paint[part]
+		var cols := PackedColorArray()
+		cols.resize((d["vertices"] as PackedVector3Array).size())
+		cols.fill(base_colors.get(part, Color.WHITE))
+		var mask := PackedFloat32Array()
+		mask.resize(cols.size())
+		d["colors"] = cols
+		d["mask"] = mask
+		dirty[part] = true
 
 
 func paint_count() -> int:
-	var n := 0
-	for part in paint_segments:
-		n += (paint_segments[part] as Array).size()
-	return n
+	return undo_stack.size()
 
 
 func set_paint_hardness(v: float) -> void:
 	paint_hardness = clampf(v, 0.0, 1.0)
-	for part in materials:
-		var m = materials[part]
-		if m is ShaderMaterial:
-			m.set_shader_parameter("hardness", paint_hardness)
 
 
 # --- runtime api -----------------------------------------------------------
@@ -437,6 +487,7 @@ func set_smoothness(v: int) -> void:
 	smoothness = max(0, v)
 	for part in specs:
 		_apply_mesh(part)
+	_rebuild_details()
 
 
 func set_hair(style: String) -> void:
@@ -449,8 +500,8 @@ func set_hair_color(c: Color) -> void:
 	_rebuild_hair()
 
 
-func set_prop(name: String) -> void:
-	prop = name
+func set_prop(prop_name: String) -> void:
+	prop = prop_name
 	_rebuild_prop()
 
 
@@ -460,34 +511,43 @@ func set_ghost_color(c: Color) -> void:
 		var m = materials[part]
 		if m is StandardMaterial3D:
 			m.albedo_color = c
+	for m in detail_materials:
+		if is_instance_valid(m):
+			m.albedo_color = c
 
 
 func set_part_color(part: String, c: Color) -> void:
-	if is_ghost or not materials.has(part):
+	if is_ghost or not paint.has(part):
 		return
-	var m = materials[part]
-	if m is ShaderMaterial:
-		m.set_shader_parameter("base_color", c)
-	elif m is StandardMaterial3D:
-		m.albedo_color = c
+	base_colors[part] = c
+	var d: Dictionary = paint[part]
+	var cols: PackedColorArray = d["colors"]
+	var mask: PackedFloat32Array = d["mask"]
+	for i in cols.size():
+		if mask[i] < 0.02:
+			cols[i] = c
+	d["colors"] = cols
+	dirty[part] = true
 
 
 func bucket_fill(part: String, c: Color) -> void:
-	if is_ghost or not materials.has(part):
+	if is_ghost or not paint.has(part):
 		return
-	if paint_segments.has(part):
-		paint_segments[part] = []
-		_upload_paint(part)
-	set_part_color(part, c)
+	begin_stroke(part)
+	var d: Dictionary = paint[part]
+	var cols := PackedColorArray()
+	cols.resize((d["vertices"] as PackedVector3Array).size())
+	cols.fill(c)
+	var mask := PackedFloat32Array()
+	mask.resize(cols.size())
+	d["colors"] = cols
+	d["mask"] = mask
+	base_colors[part] = c
+	dirty[part] = true
 
 
 func part_color(part: String) -> Color:
-	if not materials.has(part):
-		return Color.WHITE
-	var m = materials[part]
-	if m is ShaderMaterial:
-		return m.get_shader_parameter("base_color")
-	return m.albedo_color
+	return base_colors.get(part, Color.WHITE)
 
 
 func world_to_part_local(part: String, world: Vector3) -> Vector3:
@@ -504,8 +564,7 @@ func apply_pose(pose: Dictionary) -> void:
 		j.rotation_degrees = Vector3(
 			float(r.get("x", 0.0)),
 			float(r.get("y", 0.0)),
-			float(r.get("z", 0.0))
-		)
+			float(r.get("z", 0.0)))
 
 
 func read_pose() -> Dictionary:
@@ -521,8 +580,8 @@ func read_pose() -> Dictionary:
 func read_colors() -> Dictionary:
 	var cols := {}
 	for part in PART_LIST:
-		if materials.has(part):
-			cols[part] = part_color(part)
+		if base_colors.has(part):
+			cols[part] = base_colors[part]
 	return cols
 
 
@@ -537,17 +596,6 @@ func apply_frame(frame: Dictionary) -> void:
 
 func triangle_count() -> int:
 	var total := 0
-	for part in mesh_nodes:
-		var mi: MeshInstance3D = mesh_nodes[part]
-		var m: Mesh = mi.mesh
-		if m == null:
-			continue
-		for s in m.get_surface_count():
-			var arrays := m.surface_get_arrays(s)
-			var indices = arrays[Mesh.ARRAY_INDEX]
-			var verts = arrays[Mesh.ARRAY_VERTEX]
-			if indices != null and indices.size() > 0:
-				total += int(indices.size() / 3)
-			elif verts != null:
-				total += int(verts.size() / 3)
+	for part in paint:
+		total += (paint[part]["indices"] as PackedInt32Array).size() / 3
 	return total

@@ -19,6 +19,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Restore the launcher icon and splash art
+        run: |
+          base64 -d art/icon.png.b64 > icon.png
+          ls -la icon.png
+          file icon.png
+
       - name: Install export templates
         run: |
           mkdir -v -p ~/.local/share/godot/export_templates
@@ -49,12 +55,15 @@ jobs:
           echo "settings file: ~/.config/godot/editor_settings-$MM.tres"
           echo "java sdk: $JAVA_HOME"
           echo "android sdk: $SDK"
-          ls -d "$JAVA_HOME/bin" "$SDK/platform-tools" "$SDK/build-tools" "$SDK/build-tools"/*
+          ls -d "$JAVA_HOME/bin" "$SDK/platform-tools" "$SDK/build-tools"/*
 
       - name: Import the project (surfaces script errors in the log)
         run: |
           godot --headless --path . --import 2>&1 | tee import.log
-          echo "--- imported ---"
+          if grep -q "SCRIPT ERROR" import.log; then
+            echo "::error::A script failed to parse"
+            exit 1
+          fi
 
       - name: Export APK
         run: |

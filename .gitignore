@@ -1,6 +1,4 @@
 .godot/
 build/
-android/
-*.keystore
-import.log
-.DS_Store
+icon.png
+*.tmp
