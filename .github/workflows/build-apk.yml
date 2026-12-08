@@ -24,6 +24,7 @@ jobs:
           mkdir -v -p ~/.local/share/godot/export_templates
           cp -R /root/.local/share/godot/export_templates/. ~/.local/share/godot/export_templates/
           godot --version
+          ls ~/.local/share/godot/export_templates/
 
       - name: Make a debug signing key
         run: |
@@ -31,6 +32,24 @@ jobs:
             -keypass android -keystore debug.keystore -storepass android \
             -dname "CN=Android Debug,O=Android,C=US" -validity 9999 \
             -deststoretype pkcs12
+
+      - name: Point Godot at the Java and Android SDKs
+        run: |
+          JAVAC=$(command -v javac || true)
+          if [ -n "$JAVAC" ]; then
+            JAVA_HOME=$(dirname "$(dirname "$(readlink -f "$JAVAC")")")
+          else
+            JAVA_HOME=$(ls -d /usr/lib/jvm/* | head -1)
+          fi
+          SDK="${ANDROID_HOME:-/usr/lib/android-sdk}"
+          MM=$(godot --version | head -1 | cut -d. -f1-2)
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' \
+            "$SDK" "$JAVA_HOME" > ~/.config/godot/editor_settings-$MM.tres
+          echo "settings file: ~/.config/godot/editor_settings-$MM.tres"
+          echo "java sdk: $JAVA_HOME"
+          echo "android sdk: $SDK"
+          ls -d "$JAVA_HOME/bin" "$SDK/platform-tools" "$SDK/build-tools" "$SDK/build-tools"/*
 
       - name: Import the project (surfaces script errors in the log)
         run: |
