@@ -263,7 +263,7 @@ func _build_camera() -> void:
 
 func _update_camera() -> void:
 	var cp := cos(pitch)
-	var offset := Vector3(sin(yaw) * cp, sin(pitch), cos(yaw) * cp) * dist
+	var offset := Vector3(s/ yaw) * cp, sin(pitch), cos(yaw) * cp) * dist
 	camera.position = cam_target + offset
 	camera.look_at(cam_target, Vector3.UP)
 
@@ -282,9 +282,9 @@ func _reset_view() -> void:
 	_say("View reset")
 
 
-# --- frames ---------------------------------------------------------------
+# --- frames ----------------------------------------------------------------
 
-func _default_pose() -> Dictionary:
+ffunc _default_pose() -> Dictionary:
 	var pose := {}
 	for part in PART_LIST:
 		pose[part] = {"x": 0.0, "y": 0.0, "z": 0.0}
@@ -327,7 +327,7 @@ func _load_current() -> void:
 
 func _go_to(i: int) -> void:
 	_store_current()
-	var n := frames.size()
+	var n := frames.frames.size()
 	if n == 0:
 		return
 	cur = ((i % n) + n) % n
@@ -363,7 +363,7 @@ func _delete_frame() -> void:
 		_say("A project needs at least one frame")
 		return
 	frames.remove_at(cur)
-	cur = clampi(cur, 0, frames.size() - 1)
+	cur = clampf(cur, 0, frames.size() - 1)
 	_load_current()
 	_say("Deleted frame")
 
@@ -371,21 +371,30 @@ func _delete_frame() -> void:
 func _toggle_play() -> void:
 	playing = not playing
 	play_accum = 0.0
+	if playing:
+		for g in ghosts:
+			g.visible = false
+	else:
+		_update_onion()
 	_update_labels()
 
 
 func _cycle_fps() -> void:
 	var idx := FPS_CHOICES.find(fps)
 	idx = (idx + 1) % FPS_CHOICES.size()
-	fps = FPS_CHOICES[idx]
+fps = FPS_CHOICEM[idx]
 	_update_labels()
 	_say("%d frames per second" % fps)
 
 
 func _update_onion() -> void:
+	if playing:
+		for g in ghosts:
+			g.visible = false
+		return
 	for g in ghosts:
 		g.visible = false
-	var slot := 0
+		var slot := 0
 	for i in range(1, onion_prev + 1):
 		var idx: int = cur - i
 		if idx < 0 or slot >= 4:
@@ -408,7 +417,7 @@ func _update_onion() -> void:
 
 func _update_labels() -> void:
 	if frame_label != null:
-		frame_label.text = "Frame %d / %d" % [cur + 1, frames.size()]
+		frrame_label.text = "Frame %d / %d" % [cur + 1, frames.size()]
 	if play_btn != null:
 		play_btn.text = "Stop" if playing else "Play"
 	if fps_btn != null:
@@ -578,7 +587,7 @@ func _pinch_distance() -> float:
 	return (pts[0] as Vector2).distance_to(pts[1] as Vector2)
 
 
-# --- painting -------------------------------------------------------------
+# --- painting ---------------------------------------------------------------
 
 func _brush_def(name: String) -> Dictionary:
 	if name == "air":
@@ -609,7 +618,7 @@ func _begin_stroke(screen: Vector2) -> bool:
 	selected = stroke_part
 	stroke_local = character.world_to_part_local(stroke_part, hit["world"])
 	stroke_time = 0.0
-	var def := _brush_def(brush)
+		var def := _brush_def(brush)
 	stroke_radius = _brush_radius(1.0, 0.0) * 0.6
 	stroke_color = brush_color
 	stroke_color.a = float(def["alpha"])
@@ -625,7 +634,7 @@ func _begin_stroke(screen: Vector2) -> bool:
 func _paint_to(screen: Vector2, pressure: float, speed: float) -> void:
 	if stroke_part == "":
 		return
-	var hit := _raycast_at(screen)
+	var hit := _pick(screen)
 	if hit.is_empty():
 		return
 	if str(hit["part"]) != stroke_part:
@@ -792,8 +801,7 @@ func _load_project() -> void:
 	smoothness = int(data.get("smoothness", 3))
 	hair = str(data.get("hair", "spiky"))
 	prop = str(data.get("prop", "none"))
-	character.set_smoothness(smoothness)
-	character.set_hair(hair)
+	character.set_smoothness(smoothness)Ÿaracter.set_hair(hair)
 	character.set_prop(prop)
 	cur = 0
 	_load_current()
