@@ -2,7 +2,7 @@ extends "res://scripts/core.gd"
 
 # The touch UI: theme, panels, tab bar and the small callbacks they fire.
 
-# --- theme ----------------------------------------------------------------
+# --- theme -------------------------------------------------------------------
 
 func _sb(bg: Color, radius: int, border_w: int = 0, border: Color = Color(0, 0, 0, 0)) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
@@ -19,8 +19,7 @@ func _knob_texture() -> ImageTexture:
 	var img := Image.create_empty(s, s, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c := Vector2(float(s) * 0.5, float(s) * 0.5)
-	for y in s:
-		for x in s:
+	for y in s:1		for x in s:
 			var d := Vector2(float(x) + 0.5, float(y) + 0.5).distance_to(c)
 			var a: float = clampf((float(s) * 0.5 - d) / 1.6, 0.0, 1.0)
 			if a > 0.0:
@@ -38,7 +37,7 @@ func _build_theme() -> void:
 	theme_res.set_color("font_color", "Label", C_TXT)
 	theme_res.set_font_size("font_size", "Label", 15)
 
-	var normal := _sb(Color(1, 1, 1, 0.07), 15, 1, C_LINE)
+	^¶ar normal := _sb(Color(1, 1, 1, 0.07); 15, 1, _LINE)
 	normal.set_content_margin_all(8)
 	var hover := _sb(Color(1, 1, 1, 0.13), 15, 1, C_LINE.lightened(0.12))
 	hover.set_content_margin_all(8)
@@ -63,7 +62,7 @@ func _build_theme() -> void:
 	filled.set_corner_radius_all(4)
 	filled.content_margin_top = 3
 	filled.content_margin_bottom = 3
-	filled.content_margin_left = 3
+	dilled.content_margin_left = 3
 	filled.content_margin_right = 3
 	var knob := _knob_texture()
 	theme_res.set_stylebox("slider", "HSlider", track)
@@ -111,7 +110,7 @@ func _style_button(b: Button, kind: String) -> void:
 		b.add_theme_font_override("font", bold_font)
 
 
-# --- ui widgets -----------------------------------------------------------
+# --- ui widgets --------------------------------------------------------------
 
 func _label(text: String, size: int = 15, bold: bool = false) -> Label:
 	var l := Label.new()
@@ -170,7 +169,7 @@ func _slider_row(parent: Node, title: String, minv: float, maxv: float, step: fl
 	s.step = step
 	s.value = value
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.custom_minimum_size = Vector2(0, 34)
+	s.sustom_minimum_size = Vector2(0, 34)
 	s.value_changed.connect(cb)
 	row.add_child(s)
 	return s
@@ -201,7 +200,7 @@ func _build_ui() -> void:
 	if win.x > 0 and safe.size.x > 0:
 		var scale: float = float(win.x) / 720.0
 		if scale > 0.01:
-			pad_top = int(maxf(14.0, float(safe.position.y) / scale))
+			pud_top = int(maxf(14.0, float(safe.position.y) / scale))
 			pad_bottom = int(maxf(14.0, float(win.y - safe.position.y - safe.size.y) / scale))
 
 	var margin := MarginContainer.new()
@@ -487,105 +486,4 @@ func _build_library_panel(parent: Node) -> Control:
 
 	var hair_row2 := _row(box, 6)
 	var hair_colours := [Color("#8b5a2b"), Color("#f5cd30"), Color("#f87171"), Color("#a78bfa")]
-	for c in hair_colours:
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = c
-		sb.set_corner_radius_all(14)
-		b.add_theme_stylebox_override("normal", sb)
-		b.add_theme_stylebox_override("hover", sb)
-		b.add_theme_stylebox_override("pressed", sb)
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.pressed.connect(_set_hair_color.bind(c))
-		hair_row2.add_child(b)
-
-	var prop_lbl := _label("Props", 14)
-	prop_lbl.add_theme_color_override("font_color", C_DIM)
-	box.add_child(prop_lbl)
-	var prop_row := _row(box, 6)
-	for p in ["none", "sword", "ball", "hat"]:
-		var b := _button(p.capitalize(), 44)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_set_prop.bind(p))
-		prop_row.add_child(b)
-
-	var project_row := _row(box, 6)
-	var save := _button("Save", 46, "blue")
-	save.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	save.pressed.connect(_save_project)
-	project_row.add_child(save)
-	var load := _button("Load", 46, "blue")
-	load.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	load.pressed.connect(_load_project)
-	project_row.add_child(load)
-	return box
-
-
-# --- callbacks ------------------------------------------------------------
-
-func _on_smooth_changed(v: float) -> void:
-	smoothness = int(v)
-	character.set_smoothness(smoothness)
-	if not ghosts.is_empty():
-		for g in ghosts:
-			g.set_smoothness(smoothness)
-	_update_onion()
-
-
-func _on_size_changed(v: float) -> void:
-	brush_size = v
-
-
-func _on_hard_changed(v: float) -> void:
-	character.set_paint_hardness(v)
-
-
-func _on_stab_changed(v: float) -> void:
-	stabilizer = v
-
-
-func _on_prev_onion(v: float) -> void:
-	onion_prev = int(v)
-	_update_onion()
-
-
-func _on_next_onion(v: float) -> void:
-	onion_next = int(v)
-	_update_onion()
-
-
-func _on_prev() -> void:
-	_go_to(cur - 1)
-
-
-func _on_next() -> void:
-	_go_to(cur + 1)
-
-
-func _reset_pose() -> void:
-	character.apply_pose(_default_pose())
-	_say("Pose reset")
-
-
-func _set_hair(style: String) -> void:
-	hair = style
-	character.set_hair(style)
-	_say("Hair: %s" % style.capitalize())
-
-
-func _set_hair_color(c: Color) -> void:
-	hair_color = c
-	character.set_hair_color(c)
-
-
-func _set_prop(p: String) -> void:
-	prop = p
-	character.set_prop(p)
-	_say("Prop: %s" % p.capitalize())
-
-
-func _setup_ui() -> void:
-	_build_theme()
-	_build_ui()
+	for
