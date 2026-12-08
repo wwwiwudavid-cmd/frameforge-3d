@@ -736,8 +736,8 @@ func _export_png() -> void:
 	DirAccess.make_dir_recursive_absolute("user://captures")
 	if img.save_png("user://captures/" + name) == OK:
 		_say("Saved inside the app: %s" % name)
-	else:
-		_say("Could not save the picture")
+		else:
+			_say("Could not save the picture")
 
 
 func _save_project() -> void:
@@ -776,7 +776,7 @@ func _load_project() -> void:
 	file.close()
 	var data = JSON.parse_string(text)
 	if typeof(data) != TYPE_DICTIONARY:
-		_say("Saved project is damaged")
+		_say("No saved project yet")
 		return
 	var list: Array = data.get("frames", [])
 	if list.is_empty():
