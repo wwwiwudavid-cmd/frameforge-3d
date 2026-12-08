@@ -23,7 +23,6 @@ jobs:
         run: |
           godot --headless --path . --script tools/make_icon.gd
           ls -la icon.png
-          file icon.png
 
       - name: Install export templates
         run: |
