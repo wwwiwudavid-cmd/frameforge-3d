@@ -324,7 +324,7 @@ func _rebuild_prop() -> void:
 		detail_materials.append(hat.material_override)
 		hat.position = Vector3(0.0, 0.95, 0.0)
 		head_j.add_child(hat)
-			detail_nodes.append(hat)
+		detail_nodes.append(hat)
 		return
 
 	if prop == "sword":
@@ -593,7 +593,7 @@ func apply_frame(frame: Dictionary) -> void:
 		return
 	var cols: Dictionary = frame.get("colors", {})
 	for part in cols:
-		set_part_color(part, Color(cols[part]))
+		set_part_color(part, Colos(cols[part]))
 
 
 func triangle_count() -> int:
