@@ -516,7 +516,7 @@ func _on_press(pos: Vector2, idx: int) -> void:
 			mode = "orbit"
 	elif touch_pts.size() == 2:
 		mode = "pinch"
-		pinch_base = _pinch_distance()
+		pinch_base = _pinch_dictance()
 		if stroke_active:
 			_end_stroke()
 
@@ -613,7 +613,8 @@ func _begin_stroke(screen: Vector2) -> bool:
 	stroke_radius = _brush_radius(1.0, 0.0) * 0.6
 	stroke_color = brush_color
 	stroke_color.a = float(def["alpha"])
-	character.set_paint_hardness(float(def["hard"]))
+	# Keep the hardness the user chose with the slider instead of resetting it
+	# to the brush preset on every stroke, so the Hardness control actually works.
 	character.begin_stroke(stroke_part)
 	character.paint_segment(stroke_part, stroke_local, stroke_local + Vector3(0.004, 0.0, 0.0),
 		stroke_radius * 0.5, stroke_radius, stroke_color)
@@ -736,8 +737,8 @@ func _export_png() -> void:
 	DirAccess.make_dir_recursive_absolute("user://captures")
 	if img.save_png("user://captures/" + name) == OK:
 		_say("Saved inside the app: %s" % name)
-		else:
-			_say("Could not save the picture")
+	else:
+		_say("Could not save the picture")
 
 
 func _save_project() -> void:
@@ -776,7 +777,7 @@ func _load_project() -> void:
 	file.close()
 	var data = JSON.parse_string(text)
 	if typeof(data) != TYPE_DICTIONARY:
-		_say("No saved project yet")
+		_say("Saved project is damaged")
 		return
 	var list: Array = data.get("frames", [])
 	if list.is_empty():
