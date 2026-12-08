@@ -151,6 +151,11 @@ func _build_world() -> void:
 
 	var plate := MeshInstance3D.new()
 	plate.mesh = _mesh_box(Vector3(34.0, 0.7, 34.0), 0.25, Color("#4ade80"))
+	var plate_mat := StandardMaterial3D.new()
+	plate_mat.vertex_color_use_as_albedo = true
+	plate_mat.vertex_color_is_srgb = true
+	plate_mat.roughness = 0.7
+	plate.material_override = plate_mat
 	plate.position = Vector3(0.0, -0.35, 0.0)
 	add_child(plate)
 
@@ -159,6 +164,11 @@ func _build_world() -> void:
 		var a := TAU * float(i) / 10.0
 		var tile := MeshInstance3D.new()
 		tile.mesh = _mesh_box(Vector3(1.7, 0.16, 1.7), 0.55, tile_cols[i % 4])
+		var tile_mat := StandardMaterial3D.new()
+		tile_mat.vertex_color_use_as_albedo = true
+		tile_mat.vertex_color_is_srgb = true
+		tile_mat.roughness = 0.6
+		tile.material_override = tile_mat
 		tile.position = Vector3(cos(a) * 4.6, 0.08, sin(a) * 4.6)
 		tile.rotation.y = -a
 		add_child(tile)
