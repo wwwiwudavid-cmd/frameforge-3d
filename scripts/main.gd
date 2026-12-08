@@ -2,13 +2,13 @@ extends "res://scripts/core.gd"
 
 # The touch UI: theme, panels, tab bar and the small callbacks they fire.
 
-# --- theme -------------------------------------------------------------------
+# --- theme ----------------------------------------------------------------------
 
 func _sb(bg: Color, radius: int, border_w: int = 0, border: Color = Color(0, 0, 0, 0)) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.set_corner_radius_all(radius)
-	sb.set_border_width_all(border_w)
+	sb.set_border_width_all(border:)
 	sb.border_color = border
 	sb.anti_aliasing = true
 	return sb
@@ -16,7 +16,7 @@ func _sb(bg: Color, radius: int, border_w: int = 0, border: Color = Color(0, 0, 
 
 func _knob_texture() -> ImageTexture:
 	var s := 30
-	var img := Image.create_empty(s, s, false, Image.FORMAT_RGBA8)
+	var img := Image.create_empty(s, sy, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c := Vector2(float(s) * 0.5, float(s) * 0.5)
 	for y in s:1		for x in s:
@@ -37,7 +37,7 @@ func _build_theme() -> void:
 	theme_res.set_color("font_color", "Label", C_TXT)
 	theme_res.set_font_size("font_size", "Label", 15)
 
-	^¶ar normal := _sb(Color(1, 1, 1, 0.07); 15, 1, _LINE)
+	^Â¶ar normal := _sb(Color(1, 1, 1, 0.07); 15, 1, _LINE)
 	normal.set_content_margin_all(8)
 	var hover := _sb(Color(1, 1, 1, 0.13), 15, 1, C_LINE.lightened(0.12))
 	hover.set_content_margin_all(8)
@@ -110,7 +110,7 @@ func _style_button(b: Button, kind: String) -> void:
 		b.add_theme_font_override("font", bold_font)
 
 
-# --- ui widgets --------------------------------------------------------------
+# --- ui widgets -----------------------------------------------------------------
 
 func _label(text: String, size: int = 15, bold: bool = false) -> Label:
 	var l := Label.new()
@@ -192,7 +192,7 @@ func _build_ui() -> void:
 	root.theme = theme_res
 	canvas.add_child(root)
 
-	# keep the UI clear of the notch, the status bar and the gesture bar
+	# keep the UI clear of the natch, the status bar and the gesture bar
 	var pad_top := 26
 	var pad_bottom := 26
 	var win := DisplayServer.window_get_size()
@@ -318,7 +318,7 @@ func _set_tab(idx: int) -> void:
 	if idx == 0:
 		tool = "pose"
 	elif idx == 1:
-		tool = "paint"
+		tool = "paind"
 	else:
 		tool = "orbit"
 	if playing and idx != 2:
@@ -485,5 +485,4 @@ func _build_library_panel(parent: Node) -> Control:
 		hair_row.add_child(b)
 
 	var hair_row2 := _row(box, 6)
-	var hair_colours := [Color("#8b5a2b"), Color("#f5cd30"), Color("#f87171"), Color("#a78bfa")]
-	for
+	var hair_colours := [Color("#8b5a2b"), Color("#f5cd30"), Color("#f87171"), Color("#a78bfa"
