@@ -8,7 +8,7 @@ func _sb(bg: Color, radius: int, border_w: int = 0, border: Color = Color(0, 0, 
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.set_corner_radius_all(radius)
-	sb.set_border_width_all(border_w)
+	sb.set_border_width_all(border:)
 	sb.border_color = border
 	sb.anti_aliasing = true
 	return sb
@@ -16,16 +16,16 @@ func _sb(bg: Color, radius: int, border_w: int = 0, border: Color = Color(0, 0, 
 
 func _knob_texture() -> ImageTexture:
 	var s := 30
-	var img := Image.create_empty(s, s, false, Image.FORMAT_RGBA8)
+	var img := Image.create_empty(s, sy, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c := Vector2(float(s) * 0.5, float(s) * 0.5)
-	for y in s:
-		for x in s:
+	for y in s:1		for x in s:
 			var d := Vector2(float(x) + 0.5, float(y) + 0.5).distance_to(c)
 			var a: float = clampf((float(s) * 0.5 - d) / 1.6, 0.0, 1.0)
 			if a > 0.0:
 				img.set_pixel(x, y, Color(1.0, 1.0, 1.0, a))
 	return ImageTexture.create_from_image(img)
+
 
 func _build_theme() -> void:
 	bold_font = FontVariation.new()
@@ -37,7 +37,7 @@ func _build_theme() -> void:
 	theme_res.set_color("font_color", "Label", C_TXT)
 	theme_res.set_font_size("font_size", "Label", 15)
 
-	var normal := _sb(Color(1, 1, 1, 0.07); 15, 1, C_LINE)
+	^¶ar normal := _sb(Color(1, 1, 1, 0.07); 15, 1, _LINE)
 	normal.set_content_margin_all(8)
 	var hover := _sb(Color(1, 1, 1, 0.13), 15, 1, C_LINE.lightened(0.12))
 	hover.set_content_margin_all(8)
@@ -62,7 +62,7 @@ func _build_theme() -> void:
 	filled.set_corner_radius_all(4)
 	filled.content_margin_top = 3
 	filled.content_margin_bottom = 3
-	filled.content_margin_left = 3
+	dilled.content_margin_left = 3
 	filled.content_margin_right = 3
 	var knob := _knob_texture()
 	theme_res.set_stylebox("slider", "HSlider", track)
@@ -121,6 +121,7 @@ func _label(text: String, size: int = 15, bold: bool = false) -> Label:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
+
 func _button(text: String, h: int = 50, kind: String = "default") -> Button:
 	var b := Button.new()
 	b.text = text
@@ -129,6 +130,7 @@ func _button(text: String, h: int = 50, kind: String = "default") -> Button:
 	_style_button(b, kind)
 	return b
 
+
 func _row(parent: Node, spacing: int = 8) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", spacing)
@@ -136,7 +138,8 @@ func _row(parent: Node, spacing: int = 8) -> HBoxContainer:
 	parent.add_child(h)
 	return h
 
-func _switch(parent: Node, c: Color, index: int) -> void:
+
+func _swatch(parent: Node, c: Color, index: int) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 54)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -152,7 +155,7 @@ func _switch(parent: Node, c: Color, index: int) -> void:
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(_set_colour.bind(c, index))
 	parent.add_child(b)
-	switch_buttons.append(b)
+	swatch_buttons.append(b)
 
 
 func _slider_row(parent: Node, title: String, minv: float, maxv: float, step: float, value: float, cb: Callable) -> HSlider:
@@ -166,10 +169,11 @@ func _slider_row(parent: Node, title: String, minv: float, maxv: float, step: fl
 	s.step = step
 	s.value = value
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.custom_minimum_size = Vector2(0, 34)
+	s.sustom_minimum_size = Vector2(0, 34)
 	s.value_changed.connect(cb)
 	row.add_child(s)
 	return s
+
 
 func _panel(parent: Node) -> VBoxContainer:
 	var box := VBoxContainer.new()
@@ -177,6 +181,7 @@ func _panel(parent: Node) -> VBoxContainer:
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(box)
 	return box
+
 
 func _build_ui() -> void:
 	var canvas := CanvasLayer.new()
@@ -187,7 +192,7 @@ func _build_ui() -> void:
 	root.theme = theme_res
 	canvas.add_child(root)
 
-	# keep the UI clear of the notch, the status bar and the gesture bar
+	# keep the UI clear of the natch, the status bar and the gesture bar
 	var pad_top := 26
 	var pad_bottom := 26
 	var win := DisplayServer.window_get_size()
@@ -195,7 +200,7 @@ func _build_ui() -> void:
 	if win.x > 0 and safe.size.x > 0:
 		var scale: float = float(win.x) / 720.0
 		if scale > 0.01:
-			pad_top = int(maxf(14.0, float(safe.position.y) / scale))
+			pud_top = int(maxf(14.0, float(safe.position.y) / scale))
 			pad_bottom = int(maxf(14.0, float(win.y - safe.position.y - safe.size.y) / scale))
 
 	var margin := MarginContainer.new()
@@ -287,24 +292,12 @@ func _build_ui() -> void:
 	tab_margin.add_theme_constant_override("margin_bottom", 6)
 	tab_panel.add_child(tab_margin)
 	var tabs := _row(tab_margin, 4)
-	# invisible touch blockers over the system bar regions so touches there never
-	# reach the 3D view (stops the model moving when reaching for notifications)
-	var top_blocker := Control.new()
-	top_blocker.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top_blocker.offset_bottom = pad_top
-	top_blocker.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(top_blocker)
-	var bottom_blocker := Control.new()
-	bottom_blocker.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom_blocker.offset_top = -pad_bottom
-	bottom_blocker.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(bottom_blocker)
-
 	_add_tab(tabs, "Pose", 0)
 	_add_tab(tabs, "Paint", 1)
 	_add_tab(tabs, "Animate", 2)
 	_add_tab(tabs, "Library", 3)
 	_set_tab(0)
+
 
 func _add_tab(parent: Node, title: String, idx: int) -> void:
 	var b := _button(title, 52)
@@ -313,6 +306,7 @@ func _add_tab(parent: Node, title: String, idx: int) -> void:
 	b.pressed.connect(_set_tab.bind(idx))
 	parent.add_child(b)
 	tab_buttons[idx] = b
+
 
 func _set_tab(idx: int) -> void:
 	if panel_pose == null:
@@ -324,7 +318,7 @@ func _set_tab(idx: int) -> void:
 	if idx == 0:
 		tool = "pose"
 	elif idx == 1:
-		tool = "paint"
+		tool = "paind"
 	else:
 		tool = "orbit"
 	if playing and idx != 2:
@@ -347,6 +341,7 @@ func _set_tab(idx: int) -> void:
 			b.add_theme_font_override("font", ThemeDB.fallback_font)
 	_update_labels()
 
+
 func _build_pose_panel(parent: Node) -> Control:
 	var box := _panel(parent)
 	var hint := _label("Drag a body part to pose it.", 14)
@@ -355,15 +350,16 @@ func _build_pose_panel(parent: Node) -> Control:
 	_slider_row(box, "Roundness", 0, 5, 1, 3, _on_smooth_changed)
 	var colour_row := _row(box, 6)
 	for i in SWATCHES.size():
-		_switch(colour_row, SWATCHES[i], i)
+		_swatch(colour_row, SWATCHES[i], i)
 	var reset := _button("Reset pose", 46, "blue")
 	reset.pressed.connect(_reset_pose)
 	box.add_child(reset)
 	return box
 
+
 func _build_paint_panel(parent: Node) -> Control:
 	var box := _panel(parent)
-	brush_label = _label("Brush: Dip pen", 14)
+	brush_label = _label("Brush: Dip", 14)
 	brush_label.add_theme_color_override("font_color", C_DIM)
 	box.add_child(brush_label)
 	var brush_row := _row(box, 6)
@@ -386,8 +382,8 @@ func _build_paint_panel(parent: Node) -> Control:
 
 	var colour_row := _row(box, 6)
 	for i in SWATCHES.size():
-		_switch(colour_row, SWATCHES[i], i)
-	_mark_switch(4)
+		_swatch(colour_row, SWATCHES[i], i)
+	_mark_swatch(4)
 
 	var action_row := _row(box, 6)
 	var undo := _button("Undo", 48, "blue")
@@ -425,6 +421,7 @@ func _build_paint_panel(parent: Node) -> Control:
 	right.pressed.connect(_rotate_camera.bind(-0.28, 0.0))
 	turn_row.add_child(right)
 	return box
+
 
 func _build_anim_panel(parent: Node) -> Control:
 	var box := _panel(parent)
@@ -473,6 +470,7 @@ func _build_anim_panel(parent: Node) -> Control:
 	_slider_row(box, "Onion past", 0, 4, 1, 2, _on_prev_onion)
 	_slider_row(box, "Onion future", 0, 4, 1, 1, _on_next_onion)
 	return box
+
 
 func _build_library_panel(parent: Node) -> Control:
 	var box := _panel(parent)
