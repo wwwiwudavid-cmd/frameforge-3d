@@ -1,0 +1,52 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Export Android APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    env:
+      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: debug.keystore
+      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install export templates
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates
+          cp -R /root/.local/share/godot/export_templates/. ~/.local/share/godot/export_templates/
+          godot --version
+
+      - name: Make a debug signing key
+        run: |
+          keytool -genkeypair -keyalg RSA -keysize 2048 -alias androiddebugkey \
+            -keypass android -keystore debug.keystore -storepass android \
+            -dname "CN=Android Debug,O=Android,C=US" -validity 9999 \
+            -deststoretype pkcs12
+
+      - name: Import the project (surfaces script errors in the log)
+        run: |
+          godot --headless --path . --import 2>&1 | tee import.log
+          echo "--- imported ---"
+
+      - name: Export APK
+        run: |
+          mkdir -v -p build
+          godot --headless --path . --export-debug "Android" build/FrameForge3D.apk
+          ls -la build/
+          test -f build/FrameForge3D.apk || (echo "APK was not produced" && exit 1)
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameForge3D-apk
+          path: build/FrameForge3D.apk
+          if-no-files-found: error
