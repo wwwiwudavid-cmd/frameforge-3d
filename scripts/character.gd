@@ -88,6 +88,7 @@ func _make_color_material(c: Color) -> StandardMaterial3D:
 	m.albedo_color = c
 	m.roughness = 0.6
 	m.metallic = 0.0
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if is_ghost:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -104,7 +105,9 @@ func _make_part_material() -> StandardMaterial3D:
 	m.vertex_color_is_srgb = true
 	m.roughness = 0.62
 	m.metallic = 0.0
-	m.cull_mode = BaseMaterial3D.CULL_BACK
+	# Render both sides: a winding slip on a rounded part would otherwise
+	# cull that face and leave a black hole when the model is rotated.
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
 
 
@@ -167,14 +170,13 @@ func _upload(part: String) -> void:
 		return
 	d["arrays"][Mesh.ARRAY_COLOR] = d["colors"]
 	var mi: MeshInstance3D = mesh_nodes[part]
-	var mesh = d.get("mesh", null)
-	if mesh == null:
-		mesh = MeshKit.build_mesh(d["arrays"])
-		d["mesh"] = mesh
-		mi.mesh = mesh
-	else:
-		mesh.clear_surfaces()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, d["arrays"])
+	# Always build a fresh ArrayMesh. Reusing one ArrayMesh through
+	# clear_surfaces()/add_surface_from_arrays() leaves the GL Compatibility
+	# rendering server with stale vertex data (normals/colours), which shows up
+	# as black or brown surfaces when the model is rotated.
+	var mesh = MeshKit.build_mesh(d["arrays"])
+	d["mesh"] = mesh
+	mi.mesh = mesh
 
 
 func _add_collider(joint: Node3D, part: String, offset: Vector3, size: Vector3) -> void:
@@ -322,7 +324,7 @@ func _rebuild_prop() -> void:
 		detail_materials.append(hat.material_override)
 		hat.position = Vector3(0.0, 0.95, 0.0)
 		head_j.add_child(hat)
-		detail_nodes.append(hat)
+			detail_nodes.append(hat)
 		return
 
 	if prop == "sword":
