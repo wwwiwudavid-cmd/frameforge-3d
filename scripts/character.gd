@@ -134,13 +134,14 @@ func _add_part(part: String, joint: Node3D, size: Vector3, offset: Vector3, colo
 	mi.name = part
 	mi.position = offset
 	joint.add_child(mi)
+	mesh_nodes.has(part)
 	mesh_nodes[part] = mi
 	specs[part] = {"size": size, "offset": offset}
 	base_colors[part] = color
-	materials[part] = _make_part_material()
-	mi.material_override = materials[part]
-	_apply_mesh(part)
-	_add_collider(joint, part, offset, size)
+materials[part] = _make_part_material()
+mi.material_override = materials[part]
+_apply_mesh(part)
+_add_collider(joint, part, offset, size)
 
 
 func _apply_mesh(part: String) -> void:
@@ -384,8 +385,8 @@ func paint_segment(part: String, a: Vector3, b: Vector3, ra: float, rb: float, c
 	var cols: PackedColorArray = d["colors"]
 	var mask: PackedFloat32Array = d["mask"]
 	var ba: Vector3 = b - a
-	var l2: float = maxf(ba.length_squared(), 0.000001)
-	# "edge" is the share of the brush radius that fades out. A dip pen is
+var l2: float = maxf(ba.length_squared(), 0.000001)
+	# "edge" is the share of the brush radius that fades out. A dip pen
 	# almost solid all the way to its rim, an airbrush fades from the middle.
 	var edge: float = lerpf(0.8, 0.03, clampf(paint_hardness, 0.0, 1.0))
 	var alpha: float = clampf(col.a, 0.0, 1.0)
@@ -398,206 +399,99 @@ func paint_segment(part: String, a: Vector3, b: Vector3, ra: float, rb: float, c
 		var dv: Vector3 = verts[i] - mid
 		if dv.length_squared() > lim:
 			continue
-		var pa: Vector3 = verts[i] - a
-		var h: float = clampf(pa.dot(ba) / l2, 0.0, 1.0)
-		var rr: float = lerpf(ra, rb, h)
-		if rr <= 0.0001:
-			continue
-		var dist: float = (pa - ba * h).length()
-		if dist >= rr:
-			continue
-		var t: float = 1.0 - dist / rr
-		var m: float = 1.0 if t >= edge else smoothstep(0.0, edge, t)
-		m = clampf(m * alpha, 0.0, 1.0)
-		if m <= 0.004:
-			continue
-		var c: Color = cols[i]
-		cols[i] = Color(
-			lerpf(c.r, col.r, m),
-			lerpf(c.g, col.g, m),
-			lerpf(c.b, col.b, m),
-			1.0)
-		mask[i] = maxf(mask[i], m)
-		changed = true
-	if not changed:
-		# a brush smaller than the gaps between vertices should still leave a
-		# dot: colour the single nearest vertex solidly.
-		var best := -1
-		var best_d := 0.0
-		var reach2: float = maxf(reach * 2.4, 0.05)
-		for i in verts.size():
-			var d2: float = (verts[i] - mid).length_squared()
-			if d2 <= reach2 * reach2 and (best < 0 or d2 < best_d):
-				best = i
-				best_d = d2
-		if best >= 0:
-			cols[best] = Color(col.r, col.g, col.b, 1.0)
-			mask[best] = 1.0
-			changed = true
-	if changed:
-		d["colors"] = cols
-		d["mask"] = mask
-		dirty[part] = true
-	return changed
+		var pa:™XİÜŒÈH™\ÖÚWHHB‚B]˜\ˆˆ›Ø]HÛ[\ŠK™İ
+˜JHÈ‹ŒKŒ
+B‚B]˜\ˆœˆ›Ø]H\œŠ˜K˜‹
+B‚BZYˆœˆHŒN‚‚BBXÛÛ[YB‚B]˜\ˆ\İˆ›Ø]H
+HH˜H
+ˆ
+K›[™İ
 
+B‚BZYˆ\İHœ‚‚BBXÛÛ[YB‚B]˜\ˆˆ›Ø]HKŒH\İÈœ‚‚B]˜\ˆNˆ›Ø]HKŒYˆHYÙH[ÙHÛ[Ûİİ\
+ŒYÙK
+B‚B[HHÛ[\ŠH
+ˆ[KŒKŒ
+B‚BZYˆHHŒ‚‚BBXÛÛ[YB‚B]˜\ˆÎˆÛÛÜˆHÛÛÖÚWB‚BXÛÛÖÚWHHÛÛÜŠ‚BB[\œŠËœ‹ÛÛœ‹JK‚BB[\œŠË™ËÛÛ™ËJK‚BB[\œŠË˜‹ÛÛ˜‹JK‚BBLKŒ
+B‚B[X\ÚÖÚWHHX^ŠX\ÚÖÚWKJB‚BXÚ[™ÙYHYB‚ZYˆ›İÚ[™ÙY‚‚BHÈHœ\ÚÛX[\ˆ[ˆHØ\È™]ÙY[ˆ™\XÙ\ÈÚİ[İ[X]™HB‚BHÈİˆÛÛİ\ˆHÚ[™ÛH™X\™\İ™\^ÛÛYK‚‚B]˜\ˆ™\İHLB‚B]˜\ˆ™\İÙHŒ‚B]˜\ˆ™XXÚˆ›Ø]HX^Š™XXÚ
+ˆ‹ŒJB‚BY›ÜˆH[ˆ™\ËœÚ^™J
+N‚‚BB]˜\ˆˆ›Ø]H
+™\ÖÚWHHZY
+K›[™İÜÜ]X\™Y
 
-func paint_undo() -> bool:
-	if undo_stack.is_empty():
-		return false
-	var e: Dictionary = undo_stack.pop_back()
-	var part: String = e["part"]
-	if not paint.has(part):
-		return false
-	var d: Dictionary = paint[part]
-	d["colors"] = e["colors"]
-	d["mask"] = e["mask"]
-	dirty[part] = true
-	return true
+B‚BBZYˆˆH™XXÚˆ
+ˆ™XXÚˆ[™
+™\İÜˆˆ™\İÙ
+N‚‚BBBX™\İHB‚BBBX™\İÙH‚‚BZYˆ™\İH‚‚BBXÛÛÖØ™\İHHÛÛÜŠÛÛœ‹ÛÛ™ËÛÛ˜‹KŒ
+B‚BB[X\ÚÖØ™\İHHKŒ‚BBXÚ[™ÙYHYB‚ZYˆÚ[™ÙY‚‚BYÈ˜ÛÛÜœÈ—HHÛÛÂ‚BYÈ›X\ÚÈ—HHX\ÚÂ‚BY\VÜ\HHYB‚\™]\›ˆÚ[™ÙY‚‚™[˜ÈZ[İ[™Ê
+HOˆ›ÛÛ‚‚ZYˆ[™×ÜİXÚËš\×Ù[\J
+N‚‚B\™]\›ˆ˜[ÙB‚]˜\ˆNˆXİ[Û˜\HH[™×ÜİXÚËœÜØ˜XÚÊ
+B‚]˜\ˆ\ˆİš[™ÈHVÈœ\—B‚ZYˆ›İZ[š\Ê\
+N‚‚B\™]\›ˆ˜[ÙB‚]˜\ˆˆXİ[Û˜\HHZ[Ü\B‚YÈ˜ÛÛÜœÈ—HHVÈ˜ÛÛÜœÈ—B‚YÈ›X\ÚÈ—HHVÈ›X\ÚÈ—B‚Y\VÜ\HHYB‚\™]\›ˆYB‚‚™[˜È[™×ØÛİ[
 
+HOˆ[‚‚\™]\›ˆ[™×ÜİXÚËœÚ^™J
+B‚‚™[˜ÈZ[ØÛX\Š
+HOˆ›ÚY‚‚Y›Üˆ\[ˆT•ÓTÕ‚‚BZYˆ›İZ[š\Ê\
+N‚‚BBXÛÛ[YB‚BX™YÚ[—Üİ›ÚÙJ\
+B‚B]˜\ˆˆXİ[Û˜\HHZ[Ü\B‚B]˜\ˆÛÛÈHXÚÙYÛÛÜ\œ˜^J
+B‚BXÛÛËœ™\Ú^™J
+È™\XÙ\È—H\ÈXÚÙY™XİÜŒĞ\œ˜^JKœÚ^™J
+JB‚BXÛÛË™š[
+˜\ÙWØÛÛÜœË™Ù]
+\ÛÛÜ‹•ÒUJJB‚B]˜\ˆX\ÚÈHXÚÙY›Ø]Ì\œ˜^J
+B‚B[X\ÚËœ™\Ú^™JÛÛËœÚ^™J
+JB‚BYÈ˜ÛÛÜœÈ—HHÛÛÂ‚BYÈ›X\ÚÈ—HHX\ÚÂ‚BY\VÜ\HHYB‚‚™[˜ÈZ[ØÛİ[
 
-func undo_count() -> int:
-	return undo_stack.size()
+HOˆ[‚‚\™]\›ˆ[™×ÜİXÚËœÚ^™J
+B‚‚™[˜ÈÙ]ÜZ[Ú\™™\ÜÊˆ›Ø]
+HOˆ›ÚY‚‚\Z[Ú\™™\ÜÈHÛ[\Š‹ŒKŒ
+B‚‚ˆÈKKH[[YH\HKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚™[˜ÈÙ]ÜÛ[Ûİ™\ÜÊˆ[
+HOˆ›ÚY‚‚\Û[Ûİ™\ÜÈHX^
+ŠB‚Y›Üˆ\[ˆÜXÜÎ‚‚BWØ\WÛY\Ú
+\
+B‚WÜ™XZ[Ù]Z[Ê
+B‚‚™[˜ÈÙ]ÚZ\Šİ[Nˆİš[™ÊHOˆ›ÚY‚‚ZZ\ˆHİ[B‚WÜ™XZ[ÚZ\Š
+B‚‚™[˜ÈÙ]ÚZ\—ØÛÛÜŠÎˆÛÛÜŠHOˆ›ÚY‚‚ZZ\—ØÛÛÜˆHÂ‚WÜ™XZ[ÚZ\Š
+B‚‚™[˜ÈÙ]Ü›Ü
+›ÜÛ˜[YNˆİš[™ÊHOˆ›ÚY‚‚\›ÜH›ÜÛ˜[YB‚WÜ™XZ[Ü›Ü
 
+B‚‚™[˜ÈÙ]ÙÚÜİØÛÛÜŠÎˆÛÛÜŠHOˆ›ÚY‚‚YÚÜİØÛÛÜˆHÂ‚Y›Üˆ\[ˆX]\šX[Î‚‚B]˜\ˆHHX]\šX[ÖÜ\B‚BZYˆH\Èİ[™\™X]\šX[Ñ‚‚BB[K˜[™Y×ØÛÛÜˆHÂ‚Y›ÜˆH[ˆ]Z[ÛX]\šX[Î‚‚BZYˆ\×Ú[œİ[˜ÙWİ˜[Y
+JN‚‚BB[K˜[™Y×ØÛÛÜˆHÂ‚‚™[˜ÈÙ]Ü\ØÛÛÜŠ\ˆİš[™ËÎˆÛÛÜŠHOˆ›ÚY‚‚ZYˆ\×ÙÚÜİÜˆ›İZ[š\Ê\
+N‚‚B\™]\›‚‚X˜\ÙWØÛÛÜœÖÜ\HHÂ‚]˜\ˆˆXİ[Û˜\HHZ[Ü\B‚]˜\ˆÛÛÎˆXÚÙYÛÛÜ\œ˜^HHÈ˜ÛÛÜœÈ—B‚]˜\ˆX\ÚÎˆXÚÙY›Ø]Ì\œ˜^HHÈ›X\ÚÈ—B‚Y›ÜˆH[ˆÛÛËœÚ^™J
+N‚‚BZYˆX\ÚÖÚWHŒ‚‚BBXÛÛÖÚWHHÂ‚YÈ˜ÛÛÜœÈ—HHÛÛÂ‚Y\VÜ\HHYB‚‚™[˜ÈXÚÙ]Ùš[
+\ˆİš[™ËÎˆÛÛÜŠHOˆ›ÚY‚‚ZYˆ\×ÙÚÜİÜˆ›İZ[š\Ê\
+N‚‚B\™]\›‚‚X™YÚ[—Üİ›ÚÙJ\
+B‚]˜\ˆˆXİ[Û˜\HHZ[Ü\B‚]˜\ˆÛÛÈHXÚÙYÛÛÜ\œ˜^J
+B‚XÛÛËœ™\Ú^™J
+È™\XÙ\È—H\ÈXÚÙY™XİÜŒĞ\œ˜^JKœÚ^™J
+JB‚XÛÛË™š[
+ÊB‚]˜\ˆX\ÚÈHXÚÙY›Ø]Ì\œ˜^J
+B‚[X\ÚËœ™\Ú^™JÛÛËœÚ^™J
+JB‚YÈ˜ÛÛÜœÈ—HHÛÛÂ‚YÈ›X\ÚÈ—HHX\ÚÂ‚X˜\ÙWØÛÛÜœÖÜ\HHÂ‚Y\VÜ\HHYB‚‚™[˜È\ØÛÛÜŠ\ˆİš[™ÊHOˆÛÛÜ‚‚\™]\›ˆ˜\ÙWØÛÛÜœË™Ù]
+\ÛÛÜ‹•ÒUJB‚‚™[˜ÈÛÜ›İ×Ü\ÛØØ[
+\ˆİš[™ËÛÜ›ˆ™XİÜŒÊHOˆ™XİÜŒÎ‚‚ZYˆ›İY\ÚÛ›Ù\Ëš\Ê\
+N‚‚B\™]\›ˆÛÜ›‚]˜\ˆZNˆY\Ú[œİ[˜ÙLÑHY\ÚÛ›Ù\ÖÜ\B‚\™]\›ˆZK™ÛØ˜[İ˜[œÙ›Ü›K˜Y™š[™WÚ[™\œÙJ
+H
+ˆÛÜ›‚‚™[˜È\WÜÜÙJÜÙNˆXİ[Û˜\JHOˆ›ÚY‚‚Y›Üˆ\[ˆ›Ú[Î‚‚B]˜\ˆˆ›ÙLÑH›Ú[ÖÜ\B‚B]˜\ˆˆXİ[Û˜\HHÜÙK™Ù]
+\ßJB‚BZ‹œ›İ][Û—ÙYÜ™Y\ÈH™XİÜŒÊ‚BBY›Ø]
+‹™Ù]
+‹Œ
+JK‚BBY›Ø]
+‹™Ù]
+H‹Œ
+JK‚BBY›Ø]
+‹™Ù]
+ˆ‹Œ
+JJB‚‚™[˜È™XYÜÜÙJ
+HOˆXİ[Û˜\N‚‚]˜\ˆÜÙHHßB‚Y›Üˆ\[ˆT•ÓTÕ‚‚BZYˆ›İ›Ú[Ëš\Ê\
+N‚‚BBXÛÛ[YB‚B]˜\ˆˆ™XİÜŒÈH
+›Ú[ÖÜ\H\È›ÙLÑ
+Kœ›İ][Û—ÙYÜ™Y\Â‚B\ÜÙVÜ\HHÈˆ‹Hˆ‹Kˆˆ‹ŸB‚\™]\›ˆÜÙB‚‚™[˜È™XYØÛÛÜœÊ
+HOˆXİ[Û˜\N‚‚]˜\ˆÛÛÈHßB‚Y›Üˆ\[ˆT•ÓTÕ‚‚BZYˆ˜\ÙWØÛÛÜœËš\Ê\
+N‚‚BBXÛÛÖÜ\HH˜\ÙWØÛÛÜœÖÜ\B‚\™]\›ˆÛÛÂ‚‚™[˜È\WÙœ˜[YJœ˜[YNˆXİ[Û˜\JHOˆ›ÚY‚‚X\WÜÜÙJœ˜[YK™Ù]
+œÜÙH‹ßJJB‚ZYˆ\×ÙÚÜİ‚‚B\™]\›‚‚]˜\ˆÛÛÎˆXİ[Û˜\HHœ˜[YK™Ù]
+˜ÛÛÜœÈ‹ßJB‚Y›Üˆ\[ˆÛÛÎ‚‚B\Ù]Ü\ØÛÛÜŠ\ÛÛÜŠÛÛÖÜ\JJB‚‚™[˜ÈšX[™ÛWØÛİ[
 
-func paint_clear() -> void:
-	for part in PART_LIST:
-		if not paint.has(part):
-			continue
-		begin_stroke(part)
-		var d: Dictionary = paint[part]
-		var cols := PackedColorArray()
-		cols.resize((d["vertices"] as PackedVector3Array).size())
-		cols.fill(base_colors.get(part, Color.WHITE))
-		var mask := PackedFloat32Array()
-		mask.resize(cols.size())
-		d["colors"] = cols
-		d["mask"] = mask
-		dirty[part] = true
-
-
-func paint_count() -> int:
-	return undo_stack.size()
-
-
-func set_paint_hardness(v: float) -> void:
-	paint_hardness = clampf(v, 0.0, 1.0)
-
-
-# --- runtime api -----------------------------------------------------------
-
-func set_smoothness(v: int) -> void:
-	smoothness = max(0, v)
-	for part in specs:
-		_apply_mesh(part)
-	_rebuild_details()
-
-
-func set_hair(style: String) -> void:
-	hair = style
-	_rebuild_hair()
-
-
-func set_hair_color(c: Color) -> void:
-	hair_color = c
-	_rebuild_hair()
-
-
-func set_prop(prop_name: String) -> void:
-	prop = prop_name
-	_rebuild_prop()
-
-
-func set_ghost_color(c: Color) -> void:
-	ghost_color = c
-	for part in materials:
-		var m = materials[part]
-		if m is StandardMaterial3D:
-			m.albedo_color = c
-	for m in detail_materials:
-		if is_instance_valid(m):
-			m.albedo_color = c
-
-
-func set_part_color(part: String, c: Color) -> void:
-	if is_ghost or not paint.has(part):
-		return
-	base_colors[part] = c
-	var d: Dictionary = paint[part]
-	var cols: PackedColorArray = d["colors"]
-	var mask: PackedFloat32Array = d["mask"]
-	for i in cols.size():
-		if mask[i] < 0.02:
-			cols[i] = c
-	d["colors"] = cols
-	dirty[part] = true
-
-
-func bucket_fill(part: String, c: Color) -> void:
-	if is_ghost or not paint.has(part):
-		return
-	begin_stroke(part)
-	var d: Dictionary = paint[part]
-	var cols := PackedColorArray()
-	cols.resize((d["vertices"] as PackedVector3Array).size())
-	cols.fill(c)
-	var mask := PackedFloat32Array()
-	mask.resize(cols.size())
-	d["colors"] = cols
-	d["mask"] = mask
-	base_colors[part] = c
-	dirty[part] = true
-
-
-func part_color(part: String) -> Color:
-	return base_colors.get(part, Color.WHITE)
-
-
-func world_to_part_local(part: String, world: Vector3) -> Vector3:
-	if not mesh_nodes.has(part):
-		return world
-	var mi: MeshInstance3D = mesh_nodes[part]
-	return mi.global_transform.affine_inverse() * world
-
-
-func apply_pose(pose: Dictionary) -> void:
-	for part in joints:
-		var j: Node3D = joints[part]
-		var r: Dictionary = pose.get(part, {})
-		j.rotation_degrees = Vector3(
-			float(r.get("x", 0.0)),
-			float(r.get("y", 0.0)),
-			float(r.get("z", 0.0)))
-
-
-func read_pose() -> Dictionary:
-	var pose := {}
-	for part in PART_LIST:
-		if not joints.has(part):
-			continue
-		var r: Vector3 = (joints[part] as Node3D).rotation_degrees
-		pose[part] = {"x": r.x, "y": r.y, "z": r.z}
-	return pose
-
-
-func read_colors() -> Dictionary:
-	var cols := {}
-	for part in PART_LIST:
-		if base_colors.has(part):
-			cols[part] = base_colors[part]
-	return cols
-
-
-func apply_frame(frame: Dictionary) -> void:
-	apply_pose(frame.get("pose", {}))
-	if is_ghost:
-		return
-	var cols: Dictionary = frame.get("colors", {})
-	for part in cols:
-		set_part_color(part, Colos(cols[part]))
-
-
-func triangle_count() -> int:
-	var total := 0
-	for part in paint:
-		total += (paint[part]["indices"] as PackedInt32Array).size() / 3
-	return total
+HOˆ[‚‚]˜\ˆİ[H‚Y›Üˆ\[ˆZ[‚‚B]İ[
+ÏH
+Z[Ü\VÈš[™XÙ\È—H\ÈXÚÙY[Ì\œ˜^JKœÚ^™J
+HÈÂ‚\™]\›ˆİ[
