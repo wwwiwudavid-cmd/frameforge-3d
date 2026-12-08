@@ -670,7 +670,6 @@ func _sparkle(pos: Vector3) -> void:
 func _set_brush(name: String) -> void:
 	brush = name
 	var def := _brush_def(name)
-	character.set_paint_hardness(float(def["hard"]))
 	if brush_label != null:
 		brush_label.text = "Brush: %s" % name.capitalize()
 	_say("%s brush" % name.capitalize())
