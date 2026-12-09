@@ -1,320 +1,618 @@
-ZXh0ZW5kcyBOb2RlM0QKCiMgRm9yZ2VDaGFyYWN0ZXIgLSB0aGUgY2h1bmt5IHRveSBmaWd1cmUs
-IGJ1aWx0IGVudGlyZWx5IGluIGNvZGUuCiMKIyBKb2ludCBwaXZvdHMgbWF0Y2ggdGhlIGNsYXNz
-aWMgUjYgbGF5b3V0IChyb290LCB0b3JzbywgaGVhZCwgdHdvIGFybXMsIHR3bwojIGxlZ3MpIHNv
-IHJvdGF0aW5nIGEgam9pbnQgc3dpbmdzIHRoZSBsaW1iIGZyb20gaXRzIHNob3VsZGVyIG9yIGhp
-cC4KIwojIFBhaW50aW5nIGlzIHN0b3JlZCBpbiB0aGUgdmVydGV4IGNvbG91cnMgb2YgZWFjaCBw
-YXJ0J3MgZ2VvbWV0cnk6IHRoZSBicnVzaCBpcwojIG1lYXN1cmVkIGluIDNEIHNwYWNlLCBzbyBz
-dHJva2VzIGFyZSBzZWFtbGVzcyBvdmVyIHJvdW5kIHBhcnRzIGFuZCBhd2F5IGZyb20KIyBhbnkg
-VVYgc2VhbSBvciBwb2xlLiBOb3RoaW5nIGhlcmUgbmVlZHMgYSBiaWcgY3VzdG9tIHNoYWRlciwg
-d2hpY2ggaXMgd2hhdAojIGtlZXBzIGl0IHdvcmtpbmcgb24gb2xkIDMyLWJpdCBwaG9uZXMuCgpj
-b25zdCBNZXNoS2l0IDo9IHByZWxvYWQoInJlczovL3NjcmlwdHMvbWVzaGtpdC5nZCIpCgpjb25z
-dCBQQVJUX0xJU1QgOj0gWyJoZWFkIiwgInRvcnNvIiwgImFybUwiLCAiYXJtUiIsICJsZWdMIiwg
-ImxlZ1IiXQpjb25zdCBTRUdNRU5UUyA6PSAyMgpjb25zdCBNQVhfVU5ETyA6PSAyMAoKY29uc3Qg
-Q19TS0lOIDo9IENvbG9yKCIjZjVjZDMwIikKY29uc3QgQ19TSElSVCA6PSBDb2xvcigiIzBkNjlh
-YyIpCmNvbnN0IENfUEFOVFMgOj0gQ29sb3IoIiMzYjgyZjYiKQpjb25zdCBDX1NIT0UgOj0gQ29s
-b3IoIiMxZTI5M2IiKQpjb25zdCBDX0RBUksgOj0gQ29sb3IoIiMxMTEzMTgiKQpjb25zdCBDX1dI
-SVRFIDo9IENvbG9yKCIjZmZmZmZmIikKCnZhciBpc19naG9zdCA6PSBmYWxzZQp2YXIgZ2hvc3Rf
-c29sb3IgOj0gQ29sb3IoMS4wLCAwLjMwLCAwLjM0LCAwLjIyKQp2YXIgc21vb3RobmVzcyA6PSAz
-CnZhciBoYWlyIDo9ICJzcGlreSIKdmFyIGhhaXJfY29sb3IgOj0gQ29sb3IoIiM4YjVhMmIiKQp2
-YXIgcHJvcCA6PSAibm9uZSIKdmFyIHBhaW50X2hhcmRuZXNzIDo9IDAuOQoKdmFyIGpvaW50cyA6
-PSB7fQp2YXIgbWVzaF9ub2RlcyA6PSB7fQp2YXIgbWF0ZXJpYWxzIDo9IHt9CnZhciBzcGVjcyA6
-PSB7fQp2YXIgcGFpbnQgOj0ge30KdmFyIGJhc2VfY29sb3JzIDo9IHt9CnZhciB1bmRvX3N0YWNr
-OiBBcnJheSA9IFtdCgp2YXIgZGlydHkgOj0ge30KdmFyIGRldGFpbF9ub2RlczogQXJyYXkgPSBb
-XQp2YXIgZGV0YWlsX21hdGVyaWFsczogQXJyYXkgPSBbXQoKCmZ1bmMgX3JlYWR5KCkgLT4gdm9p
-ZDoKCWJ1aWxkKCkKCgpmdW5jIGJ1aWxkKCkgLT4gdm9pZDoKCWZvciBjIGluIGdldF9jaGlsZHJl
-bigpOgoJCWMucXVldWVfZnJlZSgpCglqb2ludHMuY2xlYXIoKQoJbWVzaF9ub2Rlcy5jbGVhcigp
-CgltYXRlcmlhbHMuY2xlYXIoKQoJc3BlY3MuY2xlYXIoKQoJcGFpbnQuY2xlYXIoKQoJYmFzZV9j
-b2xvcnMuY2xlYXIoKQoJdW5kb19zdGFjay5jbGVhcigpCglkaXJ0eS5jbGVhcigpCglkZXRhaWxf
-bm9kZXMuY2xlYXIoKQoJZGV0YWlsX21hdGVyaWFscy5jbGVhcigpCgoJIyAtLS0gc2tlbGV0b24g
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0KCXZhciB0b3Jzb19qIDo9IF9qb2ludCgidG9yc28iLCBzZWxmLCBWZWN0b3IzKDAuMCwgMi4w
-LCAwLjApKQoJdmFyIGhlYWRfaiA6PSBfam9pbnQoImhlYWQiLCB0b3Jzb19qLCBWZWN0b3IzKDAu
-MCwgMi42LCAwLjApKQoJdmFyIGFybV9sIDo9IF9qb2ludCgiYXJtTCIsIHRvcnNvX2osIFZlY3Rv
-cjMoLTEuNDUsIDIuMCwgMC4wKSkKCXZhciBhcm1fciA6PSBfam9pbnQoImFybVIiLCB0b3Jzb19q
-LCBWZWN0b3IzKDEuNDUsIDIuMCwgMC4wKSkKCXZhciBsZWdfbCA6PSBfam9pbnQoImxlZ0wiLCBz
-ZWxmLCBWZWN0b3IzKC0wLjUsIDIuMCwgMC4wKSkKCXZhciBsZWdfciA6PSBfam9pbnQoImxlZ1Ii
-LCBzZWxmLCBWZWN0b3IzKDAuNSwgMi4wLCAwLjApKQoKCSMgLS0tIHBhaW50YWJsZSBwYXJ0cyAt
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCV9hZGRf
-cGFydCgidG9yc28iLCB0b3Jzb19qLCBWZWN0b3IzKDIuMCwgMi4wLCAxLjApLCBWZWN0b3IzKDAu
-MCwgMS4wLCAwLjApLCBDX1NISVJUKQoJX2FkZF9wYXJ0KCJoZWFkIiwgaGVhZF9qLCBWZWN0b3Iz
-KDEuMzQsIDEuMywgMS4zNCksIFZlY3RvcjMuWkVSTywgQ19TS0lOKQoJX2FkZF9wYXJ0KCJhcm1M
-IiwgYXJtX2wsIFZlY3RvcjMoMC44NiwgMi4wLCAwLjk0KSwgVmVjdG9yMygwLjAsIC0xLjAsIDAu
-MCksIENfU0tJTikKCV9hZGRfcGFydCgiYXJtUiIsIGFybV9yLCBWZWN0b3IzKDAuODYsIDIuMCwg
-MC45NCksIFZlY3RvcjMoMC4wLCAtMS4wLCAwLjApLCBDX1NLSU4pCglfYWRkX3BhcnQoImxlZ0wi
-LCBsZWdfbCwgVmVjdG9yMygwLjk1LCAyLjAsIDEuMCksIFZlY3RvcjMoMC4wLCAtMS4wLCAwLjAp
-LCBDX1BBTlRTKQoJX2FkZF9wYXJ0KCJsZWdSIiwgbGVnX3IsIFZlY3RvcjMoMC45NSwgMi4wLCAx
-LjApLCBWZWN0b3IzKDAuMCwgLTEuMCwgMC4wKSwgQ19QQU5UUykKCglfcmVidWlsZF9kZXRhaWxz
-KCkKCgojIC0tLSBtYXRlcmlhbHMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKZnVuYyBfbWFrZV9jb2xvcl9tYXRlcmlhbChjOiBD
-b2xvcikgLT4gU3RhbmRhcmRNYXRlcmlhbDNEOgoJdmFyIG0gOj0gU3RhbmRhcmRNYXRlcmlhbDNE
-Lm5ldygpCgltLmFsYmVkb19jb2xvciA9IGMKCW0ucm91Z2huZXNzID0gMC42CgltLm1ldGFsbGlj
-ID0gMC4wCgltLmN1bGxfbW9kZSA9IEJhc2VNYXRlcmlhbDNELkNVTExfQkFDSwoJaWYgaXNfZ2hv
-c3Q6CgkJbS5zaGFkaW5nX21vZGUgPSBCYXNlTWF0ZXJpYWwzRC5TSEFESU5HX01PREVfVU5TSEFE
-RUQKCQltLnRyYW5zcGFyZW5jeSA9IEJhc2VNYXRlcmlhbDNELlRSQU5TUEFSRU5DWV9BTFBIQQoJ
-CW0uY3VsbF9tb2RlID0gQmFzZU1hdGVyaWFsM0QuQ1VMTF9CQUNLCgkJbS5kZXB0aF9kcmF3X21v
-ZGUgPSBCYXNlTWF0ZXJpYWwzRC5ERVBUSF9EUkFXX0RJU0FCTEVECglyZXR1cm4gbQoKCmZ1bmMg
-X21ha2VfcGFydF9tYXRlcmlhbCgpIC0+IFN0YW5kYXJkTWF0ZXJpYWwzRDoKCWlmIGlzX2dob3N0
-OgoJCXJldHVybiBfbWFrZV9jb2xvcl9tYXRlcmlhbChnaG9zdF9jb2xvcikKCXZhciBtIDo9IFN0
-YW5kYXJkTWF0ZXJpYWwzRC5uZXcoKQoJbS52ZXJ0ZXhfY29sb3JfdXNlX2FzX2FsYmVkbyA9IHRy
-dWUKCW0udmVydGV4X2NvbG9yX2lzX3NyZ2IgPSB0cnVlCgltLnJvdWdobmVzcyA9IDAuNjIKCW0u
-bWV0YWxsaWMgPSAwLjAKCSMgRnJvbnQgZmFjZXMgb25seToga2VlcHMgdGhlIG1vZGVsIGxvb2tp
-bmcgc29saWQgKG5vIHNlZS10aHJvdWdoIGJhY2tmYWNlcykKCSMgd2hpbGUgdGhlIG1lc2gga2l0
-J3Mgd2luZGluZyBjaGVjayBrZWVwcyBldmVyeSBmYWNlIGZyb250LWZhY2luZy4KCW0uY3VsbF9t
-b2RlID0gQmFzZU1hdGVyaWFsM0QuQ1VMTF9CQUNLCglyZXR1cm4gbQoKCiMgLS0tIGNvbnN0cnVj
-dGlvbiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tCgpmdW5jIF9qb2ludChwYXJ0OiBTdHJpbmcsIHBhcmVudDogTm9kZTNELCBwb3M6IFZl
-Y3RvcjMpIC0+IE5vZGUzRDoKCXZhciBwaXZvdCA6PSBOb2RlM0QubmV3KCkKCXBpdm90Lm5hbWUg
-PSBwYXJ0CglwaXZvdC5wb3NpdGlvbiA9IHBvcwoJcGFyZW50LmFkZF9jaGlsZChwaXZvdCkKCWpv
-aW50c1twYXJ0XSA9IHBpdm90CglyZXR1cm4gcGl2b3QKCgpmdW5jIF9yb3VuZG5lc3MocGFydDog
-U3RyaW5nID0gIiIpIC0+IGZsb2F0OgoJdmFyIHIgOj0gY2xhbXBmKGZsb2F0KHNtb290aG5lc3Mp
-IC8gNS4wLCAwLjAsIDEuMCkgKiAwLjg1CglpZiBwYXJ0ID09ICJoZWFkIjoKCQlyICs9IDAuMTIK
-CXJldHVybiBjbGFtcGYociwgMC4wLCAxLjApCgoKZnVuYyBfYWRkX3BhcnQocGFydDogU3RyaW5n
-LCBqb2ludDogTm9kZTNELCBzaXplOiBWZWN0b3IzLCBvZmZzZXQ6IFZlY3RvcjMsIGNvbG9yOiBD
-b2xvcikgLT4gdm9pZDoKCXZhciBtaSA6PSBNZXNoSW5zdGFuY2UzRC5uZXcoKQoJbWkubmFtZSA9
-IHBhcnQKCW1pLnBvc2l0aW9uID0gb2Zmc2V0Cglqb2ludC5hZGRfY2hpbGQobWkpCgltZXNoX25v
-ZGVzW3BhcnRdID0gbWkKCXNwZWNzW3BhcnRdID0geyJzaXplIjogc2l6ZSwgIm9mZnNldCI6IG9m
-ZnNldH0KCWJhc2VfY29sb3JzW3BhcnRdID0gY29sb3IKCW1hdGVyaWFsc1twYXJ0XSA9IF9tYWtl
-X3BhcnRfbWF0ZXJpYWwoKQoJbWkubWF0ZXJpYWxfb3ZlcnJpZGUgPSBtYXRlcmlhbHNbcGFydF0K
-CV9hcHBseV9tZXNoKHBhcnQpCglfYWRkX2NvbGxpZGVyKGpvaW50LCBwYXJ0LCBvZmZzZXQsIHNp
-emUpCgoKZnVuYyBfYXBwbHlfbWVzaChwYXJ0OiBTdHJpbmcpIC0+IHZvaWQ6CglpZiBub3Qgc3Bl
-Y3MuaGFzKHBhcnQpIG9yIG5vdCBtZXNoX25vZGVzLmhhcyhwYXJ0KToKCQlyZXR1cm4KCXZhciBz
-cGVjOiBEaWN0aW9uYXJ5ID0gc3BlY3NbcGFydF0KCXZhciBzaXplOiBWZWN0b3IzID0gc3BlY1si
-c2l6ZSJdCgl2YXIgZGF0YTogRGljdGlvbmFyeSA9IE1lc2hLaXQucm91bmRlZF9ib3goc2l6ZSwg
-X3JvdW5kbmVzcyhwYXJ0KSwgU0VHTUVOVFMsIGJhc2VfY29sb3JzW3BhcnRdKQoJdmFyIHZlcnRz
-OiBQYWNrZWRWZWN0b3IzQXJyYXkgPSBkYXRhWyJ2ZXJ0aWNlcyJdCgl2YXIgb2xkID0gcGFpbnQu
-Z2V0KHBhcnQsIG51bGwpCglpZiBvbGQgIT0gbnVsbCBhbmQgKG9sZFsiY29sb3JzIl0gYXMgUGFj
-a2VkQ29sb3JBcnJheSkuc2l6ZSgpID09IHZlcnRzLnNpemUoKToKCQkjIGtlZXAgdGhlIGFydCB3
-aGVuIG9ubHkgdGhlIHJvdW5kbmVzcyBjaGFuZ2VkCgkJZGF0YVsiY29sb3JzIl0gPSBvbGRbImNv
-bG9ycyJdCgkJZGF0YVsibWFzayJdID0gb2xkWyJtYXNrIl0KCWVsc2U6CgkJdmFyIG1hc2sgOj0g
-UGFja2VkRmxvYXQzMkFycmF5KCkKCQltYXNrLnJlc2l6ZSh2ZXJ0cy5zaXplKCkpCgkJZGF0YVsi
-bWFzayJdID0gbWFzawoJZGF0YVsibWVzaCJdID0gbnVsbAoJcGFpbnRbcGFydF0gPSBkYXRhCglf
-dXBsb2FkKHBhcnQpCgoKZnVuYyBfdXBsb2FkKHBhcnQ6IFN0cmluZykgLT4gdm9pZDoKCXZhciBk
-ID0gcGFpbnQuZ2V0KHBhcnQsIG51bGwpCglpZiBkID09IG51bGwgb3Igbm90IG1lc2hfbm9kZXMu
-aGFzKHBhcnQpOgoJCXJldHVybgoJZFsiYXJyYXlzIl1bTWVzaC5BUlJBWV9DT0xPUl0gPSBkWyJj
-b2xvcnMiXQoJdmFyIG1pOiBNZXNoSW5zdGFuY2UzRCA9IG1lc2hfbm9kZXNbcGFydF0KCSMgQWx3
-YXlzIGJ1aWxkIGEgZnJlc2ggQXJyYXlNZXNoLiBSZXVzaW5nIG9uZSBBcnJheU1lc2ggdGhyb3Vn
-aAoJIyBjbGVhcl9zdXJmYWNlcygpL2FkZF9zdXJmYWNlX2Zyb21fYXJyYXlzKCkgbGVhdmVzIHRo
-ZSBHTCBDb21wYXRpYmlsaXR5CgkjIHJlbmRlcmluZyBzZXJ2ZXIgd2l0aCBzdGFsZSB2ZXJ0ZXgg
-ZGF0YSAobm9ybWFscy9jb2xvdXJzKSwgd2hpY2ggc2hvd3MgdXAKCSMgYXMgYmxhY2sgb3IgYnJv
-d24gc3VyZmFjZXMgd2hlbiB0aGUgbW9kZWwgaXMgcm90YXRlZC4KCXZhciBtZXNoID0gTWVzaEtp
-dC5idWlsZF9tZXNoKGRbImFycmF5cyJdKQoJZFsibWVzaCJdID0gbWVzaAoJbWkubWVzaCA9IG1l
-c2gKCgpmdW5jIF9hZGRfY29sbGlkZXIoam9pbnQ6IE5vZGUzRCwgcGFydDogU3RyaW5nLCBvZmZz
-ZXQ6IFZlY3RvcjMsIHNpemU6IFZlY3RvcjMpIC0+IHZvaWQ6CglpZiBpc19naG9zdDoKCQlyZXR1
-cm4KCXZhciBib2R5IDo9IFN0YXRpY0JvZHkzRC5uZXcoKQoJYm9keS5uYW1lID0gcGFydCArICJf
-Ym9keSIKCWJvZHkuc2V0X21ldGEoInBhcnQiLCBwYXJ0KQoJdmFyIGNzIDo9IENvbGxpc2lvblNo
-YXBlM0QubmV3KCkKCXZhciBzaGFwZSA6PSBCb3hTaGFwZTNELm5ldygpCglzaGFwZS5zaXplID0g
-c2l6ZSAqIDAuOTYKCWNzLnNoYXBlID0gc2hhcGUKCWNzLnBvc2l0aW9uID0gb2Zmc2V0Cglib2R5
-LmFkZF9jaGlsZChjcykKCWpvaW50LmFkZF9jaGlsZChib2R5KQoKCmZ1bmMgX2FkZF9kZXRhaWwo
-cGFyZW50OiBOb2RlM0QsIGRhdGE6IERpY3Rpb25hcnksIHBvczogVmVjdG9yMywgY29sb3I6IENv
-bG9yLCBzY2FsZV92OiBWZWN0b3IzID0gVmVjdG9yMy5PTkUpIC0+IE1lc2hJbnN0YW5jZTNEOgoJ
-dmFyIG1pIDo9IE1lc2hJbnN0YW5jZTNELm5ldygpCgl2YXIgbWF0IDo9IF9tYWtlX2NvbG9yX21h
-dGVyaWFsKGNvbG9yKQoJZGV0YWlsX21hdGVyaWFscy5hcHBlbmQobWF0KQoJbWkubWVzaCA9IE1l
-c2hLaXQuYnVpbGRfbWVzaChkYXRhWyJhcnJheXMiXSkKCW1pLm1hdGVyaWFsX292ZXJyaWRlID0g
-bWF0CgltaS5wb3NpdGlvbiA9IHBvcwoJbWkuc2NhbGUgPSBzY2FsZV92CglwYXJlbnQuYWRkX2No
-aWxkKG1pKQoJZGV0YWlsX25vZGVzLmFwcGVuZChtaSkKCXJldHVybiBtaQoKCmZ1bmMgX3JlYnVp
-bGRfZGV0YWlscygpIC0+IHZvaWQ6Cglmb3IgbiBpbiBkZXRhaWxfbm9kZXM6CgkJaWYgaXNfaW5z
-dGFuY2VfdmFsaWQobik6CgkJCW4ucXVldWVfZnJlZSgpCglkZXRhaWxfbm9kZXMuY2xlYXIoKQoJ
-ZGV0YWlsX21hdGVyaWFscy5jbGVhcigpCglpZiBub3Qgam9pbnRzLmhhcygiaGVhZCIpOgoJCXJl
-dHVybgoKCXZhciB0b3Jzb19qOiBOb2RlM0QgPSBqb2ludHNbInRvcnNvIl0KCXZhciBoZWFkX2o6
-IE5vZGUzRCA9IGpvaW50c1siaGVhZCJdCgl2YXIgYXJtX3I6IE5vZGUzRCA9IGpvaW50c1siYXJt
-UiJdCgoJaWYgbm90IGlzX2dob3N0OgoJCSMgc2hpcnQgc3RyaXBlIGRvd24gdGhlIGZyb250CgkJ
-X2FkZF9kZXRhaWwodG9yc29faiwgTWVzaEtpdC5yb3VuZGVkX2JveChWZWN0b3IzKDAuMjYsIDEu
-NywgMC4xNCksIDAuNSwgOCwgQ19XSElURSksCgkJCVZlY3RvcjMoMC4wLCAxLjAsIDAuNDgpLCBD
-X1dISVRFKQoKCSMgaGFuZHMgYW5kIHNob2VzCglmb3IgYXJtIGluIFsiYXJtTCIsICJhcm1SIl06
-CgkJaWYgam9pbnRzLmhhcyhhcm0pOgoJCQlfYWRkX2RldGFpbChqb2ludHNbYXJtXSwgTWVzaEtp
-dC5iYWxsKDAuMjcsIDE0LCAxMCwgQ19TS0lOKSwgVmVjdG9yMygwLjAsIC0yLjA1LCAwLjApLCBD
-X1NLSU4sCgkJCQlWZWN0b3IzKDEuMCwgMC45NSwgMS4wKSkKCWZvciBsZWcgaW4gWyJsZWdMIiwg
-ImxlZ1IiXToKCQlpZiBqb2ludHMuaGFzKGxlZyk6CgkJCV9hZGRfZGV0YWlsKGpvaW50c1tsZWdd
-LCBNZXNoS2l0LnJvdW5kZWRfYm94KFZlY3RvcjMoMC45OCwgMC4zOCwgMS4xOCksIDAuNDUsIDEw
-LCBDX1NIT0UpLAoJCQkJVmVjdG9yMygwLjAsIC0xLjgzLCAwLjA3KSwgQ19TSE9FKQoKCSMgZmFj
-ZSAtIHRoZSBoZWFkIGZyb250IHN1cmZhY2UgaXMgYXQgeiA9IDAuNjcsIHNvIGV2ZXJ5dGhpbmcg
-c2l0cyBwcm91ZCBvZiBpdAoJdmFyIGV5ZSA6PSBNZXNoS2l0LmJhbGwoMC4xMDUsIDEyLCA4LCBD
-X0RBUkspCgl2YXIgZ2xpbnQgOj0gTWVzaEtpdC5iYWxsKDAuMDMyLCA4LCA2LCBDX1dISVRFKQoJ
-Zm9yIHN4IGluIFstMS4wLCAxLjBdOgoJCV9hZGRfZGV0YWlsKGhlYWRfaiwgZXllLCBWZWN0b3Iz
-KDAuMjMgKiBzeCwgMC4xMiwgMC42MyksIENfREFSSywgVmVjdG9yMygxLjAsIDEuMjUsIDAuNikp
-CgkJX2FkZF9kZXRhaWwoaGVhZF9qLCBnbGludCwgVmVjdG9yMygwLjIgKiBzeCwgMC4xOCwgMC42
-OSksIENfV0hJVEUpCgkjIHNtaWxlIG1hZGUgb2YgdGhyZWUgZG90cwoJdmFyIHNtaWxlIDo9IE1l
-c2hLaXQuYmFsbCgwLjA1OCwgMTAsIDgsIENfREFSSykKCV9hZGRfZGV0YWlsKGhlYWRfaiwgc21p
-bGUsIFZlY3RvcjMoLTAuMTE1LCAtMC4xMywgMC42NTUpLCBDX0RBUkspCglfYWRkX2RldGFpbCho
-ZWFkX2osIHNtaWxlLCBWZWN0b3IzKDAuMCwgLTAuMTg1LCAwLjY2KSwgQ19EQVJLKQoJX2FkZF9k
-ZXRhaWwoaGVhZF9qLCBzbWlsZSwgVmVjdG9yMygwLjExNSwgLTAuMTMsIDAuNjU1KSwgQ19EQVJL
-KQoJdmFyIGJsdXNoIDo9IE1lc2hLaXQuYmFsbCgwLjEyLCAxMCwgOCwgQ29sb3IoIiNmODcxNzEi
-KSkKCWZvciBzeCBpbiBbLTEuMCwgMS4wXToKCQlfYWRkX2RldGFpbChoZWFkX2osIGJsdXNoLCBW
-ZWN0b3IzKDAuNDQgKiBzeCwgLTAuMDQsIDAuNiksIENvbG9yKCIjZjg3MTcxIiksIFZlY3RvcjMo
-MS4wLCAwLjcyLCAwLjQ1KSkKCglfcmVidWlsZF9oYWlyKCkKCV9yZWJ1aWxkX3Byb3AoKQoKCmZ1
-bmMgX3JlYnVpbGRfaGFpcigpIC0+IHZvaWQ6Cglmb3IgbiBpbiBkZXRhaWxfbm9kZXMuZHVwbGlj
-YXRlKCk6CgkJaWYgaXNfaW5zdGFuY2VfdmFsaWQobikgYW5kIG4uaGFzX21ldGEoImhhaXIiKToK
-CQkJbi5xdWV1ZV9mcmVlKCkKCQkJZGV0YWlsX25vZGVzLmVyYXNlKG4pCglpZiBub3Qgam9pbnRz
-LmhhcygiaGVhZCIpIG9yIGhhaXIgPT0gIm5vbmUiOgoJCXJldHVybgoJdmFyIGhlYWRfajogTm9k
-ZTNEID0gam9pbnRzWyJoZWFkIl0KCXZhciBtYXQgOj0gX21ha2VfY29sb3JfbWF0ZXJpYWwoaGFp
-cl9jb2xvcikKCWRldGFpbF9tYXRlcmlhbHMuYXBwZW5kKG1hdCkKCgl2YXIgY2FwIDo9IE1lc2hJ
-bnN0YW5jZTNELm5ldygpCgljYXAuc2V0X21ldGEoImhhaXIiLCB0cnVlKQoJY2FwLm1lc2ggPSBN
-ZXNoS2l0LmJ1aWxkX21lc2goTWVzaEtpdC5iYWxsKDAuNzQsIDE4LCAxMiwgaGFpcl9jb2xvcilb
-ImFycmF5cyJdKQoJY2FwLm1hdGVyaWFsX292ZXJyaWRlID0gbWF0CgljYXAucG9zaXRpb24gPSBW
-ZWN0b3IzKDAuMCwgMC42NiwgLTAuMDIpCgljYXAuc2NhbGUgPSBWZWN0b3IzKDEuMDUsIDAuNSwg
-MS4wNSkKCWhlYWRfai5hZGRfY2hpbGQoY2FwKQoJZGV0YWlsX25vZGVzLmFwcGVuZChjYXApCgoJ
-aWYgaGFpciA9PSAic3Bpa3kiOgoJCXZhciBzcGlrZSA6PSBNZXNoS2l0LmNvbmUoMC4yLCAwLjU4
-LCBoYWlyX2NvbG9yKQoJCWZvciBpIGluIDc6CgkJCXZhciBhIDo9IFRBVSAqIGZsb2F0KGkpIC8g
-Ny4wCgkJCXZhciBzIDo9IE1lc2hJbnN0YW5jZTNELm5ldygpCgkJCXMuc2V0X21ldGEoImhhaXIi
-LCB0cnVlKQoJCQlzLm1lc2ggPSBNZXNoS2l0LmJ1aWxkX21lc2goc3Bpa2VbImFycmF5cyJdKQoJ
-CQlzLm1hdGVyaWFsX292ZXJyaWRlID0gbWF0CgkJCXMucG9zaXRpb24gPSBWZWN0b3IzKGNvcyhh
-KSAqIDAuMywgMC44NCwgc2luKGEpICogMC4zKQoJCQlzLnJvdGF0aW9uID0gVmVjdG9yMyhjb3Mo
-YSkgKiAwLjQ1LCAwLjAsIC1zaW4oYSkgKiAwLjQ1KQoJCQloZWFkX2ouYWRkX2NoaWxkKHMpCgkJ
-CWRldGFpbF9ub2Rlcy5hcHBlbmQocykKCWVsaWYgaGFpciA9PSAiYm9iIjoKCQlmb3Igc3ggaW4g
-Wy0xLjAsIDEuMF06CgkJCXZhciBzaWRlIDo9IE1lc2hJbnN0YW5jZTNELm5ldygpCgkJCXNpZGUu
-c2V0X21ldGEoImhhaXIiLCB0cnVlKQoJCQlzaWRlLm1lc2ggPSBNZXNoS2l0LmJ1aWxkX21lc2go
-TWVzaEtpdC5iYWxsKDAuMzIsIDE0LCAxMCwgaGFpcl9jb2xvcilbImFycmF5cyJdKQoJCQlzaWRl
-Lm1hdGVyaWFsX292ZXJyaWRlID0gbWF0CgkJCXNpZGUucG9zaXRpb24gPSBWZWN0b3IzKDAuNTUg
-KiBzeCwgLTAuMTIsIDAuMDIpCgkJCXNpZGUuc2NhbGUgPSBWZWN0b3IzKDAuNzUsIDEuMiwgMC45
-KQoJCQloZWFkX2ouYWRkX2NoaWxkKHNpZGUpCgkJCWRldGFpbF9ub2Rlcy5hcHBlbmQoc2lkZSkK
-CWVsaWYgaGFpciA9PSAiYnVuIjoKCQl2YXIgYnVuIDo9IE1lc2hJbnN0YW5jZTNELm5ldygpCgkJ
-YnVuLnNldF9tZXRhKCJoYWlyIiwgdHJ1ZSkKCQlidW4ubWVzaCA9IE1lc2hLaXQuYnVpbGRfbWVz
-aChNZXNoS2l0LmJhbGwoMC4yOCwgMTQsIDEwLCBoYWlyX2NvbG9yKVsiYXJyYXlzIl0pCgkJYnVu
-Lm1hdGVyaWFsX292ZXJyaWRlID0gbWF0CgkJYnVuLnBvc2l0aW9uID0gVmVjdG9yMygwLjAsIDAu
-NjIsIC0wLjU1KQoJCWhlYWRfai5hZGRfY2hpbGQoYnVuKQoJCWRldGFpbF9ub2Rlcy5hcHBlbmQo
-YnVuKQoKCmZ1bmMgX3JlYnVpbGRfcHJvcCgpIC0+IHZvaWQ6Cglmb3IgbiBpbiBkZXRhaWxfbm9k
-ZXMuZHVwbGljYXRlKCk6CgkJaWYgaXNfaW5zdGFuY2VfdmFsaWQobikgYW5kIG4uaGFzX21ldGEo
-InByb3AiKToKCQkJbi5xdWV1ZV9mcmVlKCkKCQkJZGV0YWlsX25vZGVzLmVyYXNlKG4pCglpZiBw
-cm9wID09ICJub25lIiBvciBub3Qgam9pbnRzLmhhcygiaGVhZCIpOgoJCXJldHVybgoJdmFyIGhl
-YWRfajogTm9kZTNEID0gam9pbnRzWyJoZWFkIl0KCXZhciBhcm1fcjogTm9kZTNEID0gam9pbnRz
-WyJhcm1SIl0KCglpZiBwcm9wID09ICJoYXQiOgoJCXZhciBoYXQgOj0gTWVzaEluc3RhbmNlM0Qu
-bmV3KCkKCQloYXQuc2V0X21ldGEoInByb3AiLCB0cnVlKQoJCWhhdC5tZXNoID0gTWVzaEtpdC5i
-dWlsZF9tZXNoKE1lc2hLaXQuY29uZSgwLjU1LCAwLjk1LCBDb2xvcigiIzdjM2FlZCIpKVsiYXJy
-YXlzIl0pCgkJaGF0Lm1hdGVyaWFsX292ZXJyaWRlID0gX21ha2VfY29sb3JfbWF0ZXJpYWwoQ29s
-b3IoIiM3YzNhZWQiKSkKCQlkZXRhaWxfbWF0ZXJpYWxzLmFwcGVuZChoYXQubWF0ZXJpYWxfb3Zl
-cnJpZGUpCgkJaGF0LnBvc2l0aW9uID0gVmVjdG9yMygwLjAsIDAuOTUsIDAuMCkKCQloZWFkX2ou
-YWRkX2NoaWxkKGhhdCkKCQlkZXRhaWxfbm9kZXMuYXBwZW5kKGhhdCkKCQlyZXR1cm4KCglpZiBw
-cm9wID09ICJzd29yZCI6CgkJZm9yIGluZm8gaW4gWwoJCQl7ImRhdGEiOiBNZXNoS2l0LnJvdW5k
-ZWRfYm94KFZlY3RvcjMoMC4xMywgMS41LCAwLjEzKSwgMC41LCA4LCBDb2xvcigiI2NiZDVlMSIp
-KSwKCQkJCSJwb3MiOiBWZWN0b3IzKDAuMCwgLTIuNiwgMC4wKSwgImNvbCI6IENvbG9yKCIjY2Jk
-NWUxIil9LAoJCQl7ImRhdGEiOiBNZXNoS2l0LnJvdW5kZWRfYm94KFZlY3RvcjMoMC42MiwgMC4x
-NCwgMC4yKSwgMC41LCA4LCBDb2xvcigiIzhiNWEyYiIpKSwKCQkJCSJwb3MiOiBWZWN0b3IzKDAu
-MCwgLTMuMywgMC4wKSwgImNvbCI6IENvbG9yKCIjOGI1YTJiIil9LAoJCV06CgkJCXZhciBtaSA6
-PSBNZXNoSW5zdGFuY2UzRC5uZXcoKQoJCQltaS5zZXRfbWV0YSgicHJvcCIsIHRydWUpCgkJCW1p
-Lm1lc2ggPSBNZXNoS2l0LmJ1aWxkX21lc2goaW5mb1siZGF0YSJdWyJhcnJheXMiXSkKCQkJbWku
-bWF0ZXJpYWxfb3ZlcnJpZGUgPSBfbWFrZV9jb2xvcl9tYXRlcmlhbChpbmZvWyJjb2wiXSkKCQkJ
-ZGV0YWlsX21hdGVyaWFscy5hcHBlbmQobWkubWF0ZXJpYWxfb3ZlcnJpZGUpCgkJCW1pLnBvc2l0
-aW9uID0gaW5mb1sicG9zIl0KCQkJYXJtX3IuYWRkX2NoaWxkKG1pKQoJCQlkZXRhaWxfbm9kZXMu
-YXBwZW5kKG1pKQoJZWxpZiBwcm9wID09ICJiYWxsIjoKCQl2YXIgYmFsbCA6PSBNZXNoSW5zdGFu
-Y2UzRC5uZXcoKQoJCWJhbGwuc2V0X21ldGEoInByb3AiLCB0cnVlKQoJCWJhbGwubWVzaCA9IE1l
-c2hLaXQuYnVpbGRfbWVzaChNZXNoS2l0LmJhbGwoMC4zMiwgMTYsIDEyLCBDb2xvcigiI2ZiOTIz
-YyIpKVsiYXJyYXlzIl0pCgkJYmFsbC5tYXRlcmlhbF9vdmVycmlkZSA9IF9tYWtlX2NvbG9yX21h
-dGVyaWFsKENvbG9yKCIjZmI5MjNjIikpCgkJZGV0YWlsX21hdGVyaWFscy5hcHBlbmQoYmFsbC5t
-YXRlcmlhbF9vdmVycmlkZSkKCQliYWxsLnBvc2l0aW9uID0gVmVjdG9yMygwLjAsIC0yLjQsIDAu
-MCkKCQlhcm1fci5hZGRfY2hpbGQoYmFsbCkKCQlkZXRhaWxfbm9kZXMuYXBwZW5kKGJhbGwpCgoK
-IyAtLS0gcGFpbnRpbmcgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0KCmZ1bmMgX3Byb2Nlc3MoX2RlbHRhOiBmbG9hdCkgLT4gdm9p
-ZDoKCWlmIGRpcnR5LmlzX2VtcHR5KCk6CgkJcmV0dXJuCglmb3IgcGFydCBpbiBkaXJ0eS5rZXlz
-KCk6CgkJX3VwbG9hZChwYXJ0KQoJZGlydHkuY2xlYXIoKQoKCmZ1bmMgYmVnaW5fc3Ryb2tlKHBh
-cnQ6IFN0cmluZykgLT4gdm9pZDoKCWlmIGlzX2dob3N0IG9yIG5vdCBwYWludC5oYXMocGFydCk6
-CgkJcmV0dXJuCgl2YXIgZDogRGljdGlvbmFyeSA9IHBhaW50W3BhcnRdCgl1bmRvX3N0YWNrLnB1
-c2hfYmFjayh7CgkJInBhcnQiOiBwYXJ0LAoJCSJjb2xvcnMiOiAoZFsiY29sb3JzIl0gYXMgUGFj
-a2VkQ29sb3JBcnJheSkuZHVwbGljYXRlKCksCgkJIm1hc2siOiAoZFsibWFzayJdIGFzIFBhY2tl
-ZEZsb2F0MzJBcnJheSkuZHVwbGljYXRlKCksCgl9KQoJaWYgdW5kb19zdGFjay5zaXplKCkgPiBN
-QVhfVU5ETzoKCQl1bmRvX3N0YWNrLnBvcF9mcm9udCgpCgoKZnVuYyBwYWludF9zZWdtZW50KHBh
-cnQ6IFN0cmluZywgYTogVmVjdG9yMywgYjogVmVjdG9yMywgcmE6IGZsb2F0LCByYjogZmxvYXQs
-IGNvbDogQ29sb3IpIC0+IGJvb2w6CglpZiBpc19naG9zdCBvciBub3QgcGFpbnQuaGFzKHBhcnQp
-OgoJCXJldHVybiBmYWxzZQoJdmFyIGQ6IERpY3Rpb25hcnkgPSBwYWludFtwYXJ0XQoJdmFyIHZl
-cnRzOiBQYWNrZWRWZWN0b3IzQXJyYXkgPSBkWyJ2ZXJ0aWNlcyJdCgl2YXIgY29sczogUGFja2Vk
-Q29sb3JBcnJheSA9IGRbImNvbG9ycyJdCgl2YXIgbWFzazogUGFja2VkRmxvYXQzMkFycmF5ID0g
-ZFsibWFzayJdCgl2YXIgYmE6IFZlY3RvcjMgPSBiIC0gYQoJdmFyIGwyOiBmbG9hdCA9IG1heGYo
-YmEubGVuZ3RoX3NxdWFyZWQoKSwgMC4wMDAwMDEpCgkjICJlZGdlIiBpcyB0aGUgc2hhcmUgb2Yg
-dGhlIGJydXNoIHJhZGl1cyB0aGF0IGZhZGVzIG91dC4gQSBkaXAgcGVuIGlzCgkjIGFsbW9zdCBz
-b2xpZCBhbGwgdGhlIHdheSB0byBpdHMgcmltLCBhbiBhaXJicnVzaCBmYWRlcyBmcm9tIHRoZSBt
-aWRkbGUuCgl2YXIgZWRnZTogZmxvYXQgPSBsZXJwZigwLjgsIDAuMDMsIGNsYW1wZihwYWludF9o
-YXJkbmVzcywgMC4wLCAxLjApKQoJdmFyIGFscGhhOiBmbG9hdCA9IGNsYW1wZihjb2wuYSwgMC4w
-LCAxLjApCgkjIGNoZWFwIGJvdW5kaW5nLXNwaGVyZSByZWplY3Qga2VlcHMgYSBzdHJva2UgbGln
-aHQgb24gYSBzbG93IHBob25lCgl2YXIgbWlkOiBWZWN0b3IzID0gKGEgKyBiKSAqIDAuNQoJdmFy
-IHJlYWNoOiBmbG9hdCA9IG1heGYocmEsIHJiKSArIGJhLmxlbmd0aCgpICogMC41Cgl2YXIgbGlt
-OiBmbG9hdCA9IHJlYWNoICogcmVhY2gKCXZhciBjaGFuZ2VkIDo9IGZhbHNlCglmb3IgaSBpbiB2
-ZXJ0cy5zaXplKCk6CgkJdmFyIGR2OiBWZWN0b3IzID0gdmVydHNbaV0gLSBtaWQKCQlpZiBkdi5s
-ZW5ndGhfc3F1YXJlZCgpID4gbGltOgoJCQljb250aW51ZQoJCXZhciBwYTogVmVjdG9yMyA9IHZl
-cnRzW2ldIC0gYQoJCXZhciBoOiBmbG9hdCA9IGNsYW1wZihwYS5kb3QoYmEpIC8gbDIsIDAuMCwg
-MS4wKQoJCXZhciBycjogZmxvYXQgPSBsZXJwZihyYSwgcmIsIGgpCgkJaWYgcnIgPD0gMC4wMDAx
-OgoJCQljb250aW51ZQoJCXZhciBkaXN0OiBmbG9hdCA9IChwYSAtIGJhICogaCkubGVuZ3RoKCkK
-CQlpZiBkaXN0ID49IHJyOgoJCQljb250aW51ZQoJCXZhciB0OiBmbG9hdCA9IDEuMCAtIGRpc3Qg
-LyBycgoJCXZhciBtOiBmbG9hdCA9IDEuMCBpZiB0ID49IGVkZ2UgZWxzZSBzbW9vdGhzdGVwKDAu
-MCwgZWRnZSwgdCkKCQltID0gY2xhbXBmKG0gKiBhbHBoYSwgMC4wLCAxLjApCgkJaWYgbSA8PSAw
-LjAwNDoKCQkJY29udGludWUKCQl2YXIgYzogQ29sb3IgPSBjb2xzW2ldCgkJY29sc1tpXSA9IENv
-bG9yKAoJCQlsZXJwZihjLnIsIGNvbC5yLCBtKSwKCQkJbGVycGYoYy5nLCBjb2wuZywgbSksCgkJ
-CWxlcnBmKGMuYiwgY29sLmIsIG0pLAoJCQkxLjApCgkJbWFza1tpXSA9IG1heGYobWFza1tpXSwg
-bSkKCQljaGFuZ2VkID0gdHJ1ZQoJaWYgbm90IGNoYW5nZWQ6CgkJIyBhIGJydXNoIHNtYWxsZXIg
-dGhhbiB0aGUgZ2FwcyBiZXR3ZWVuIHZlcnRpY2VzIHNob3VsZCBzdGlsbCBsZWF2ZSBhCgkJIyBk
-b3Q6IGNvbG91ciB0aGUgc2luZ2xlIG5lYXJlc3QgdmVydGV4IHNvbGlkbHkuCgkJdmFyIGJlc3Qg
-Oj0gLTEKCQl2YXIgYmVzdF9kIDo9IDAuMAoJCXZhciByZWFjaDI6IGZsb2F0ID0gbWF4ZihyZWFj
-aCAqIDIuNCwgMC4wNSkKCQlmb3IgaSBpbiB2ZXJ0cy5zaXplKCk6CgkJCXZhciBkMjogZmxvYXQg
-PSAodmVydHNbaV0gLSBtaWQpLmxlbmd0aF9zcXVhcmVkKCkKCQkJaWYgZDIgPD0gcmVhY2gyICog
-cmVhY2gyIGFuZCAoYmVzdCA8IDAgb3IgZDIgPCBiZXN0X2QpOgoJCQkJYmVzdCA9IGkKCQkJCWJl
-c3RfZCA9IGQyCgkJaWYgYmVzdCA+PSAwOgoJCQljb2xzW2Jlc3RdID0gQ29sb3IoY29sLnIsIGNv
-bC5nLCBjb2wuYiwgMS4wKQoJCQltYXNrW2Jlc3RdID0gMS4wCgkJCWNoYW5nZWQgPSB0cnVlCglp
-ZiBjaGFuZ2VkOgoJCWRbImNvbG9ycyJdID0gY29scwoJCWRbIm1hc2siXSA9IG1hc2sKCQlkaXJ0
-eVtwYXJ0XSA9IHRydWUKCXJldHVybiBjaGFuZ2VkCgoKZnVuYyBwYWludF91bmRvKCkgLT4gYm9v
-bDoKCWlmIHVuZG9fc3RhY2suaXNfZW1wdHkoKToKCQlyZXR1cm4gZmFsc2UKCXZhciBlOiBEaWN0
-aW9uYXJ5ID0gdW5kb19zdGFjay5wb3BfYmFjaygpCgl2YXIgcGFydDogU3RyaW5nID0gZVsicGFy
-dCJdCglpZiBub3QgcGFpbnQuaGFzKHBhcnQpOgoJCXJldHVybiBmYWxzZQoJdmFyIGQ6IERpY3Rp
-b25hcnkgPSBwYWludFtwYXJ0XQoJZFsiY29sb3JzIl0gPSBlWyJjb2xvcnMiXQoJZFsibWFzayJd
-ID0gZVsibWFzayJdCglkaXJ0eVtwYXJ0XSA9IHRydWUKCXJldHVybiB0cnVlCgoKZnVuYyB1bmRv
-X2NvdW50KCkgLT4gaW50OgoJcmV0dXJuIHVuZG9fc3RhY2suc2l6ZSgpCgoKZnVuYyBwYWludF9j
-bGVhcigpIC0+IHZvaWQ6Cglmb3IgcGFydCBpbiBQQVJUX0xJU1Q6CgkJaWYgbm90IHBhaW50Lmhh
-cyhwYXJ0KToKCQkJY29udGludWUKCQliZWdpbl9zdHJva2UocGFydCkKCQl2YXIgZDogRGljdGlv
-bmFyeSA9IHBhaW50W3BhcnRdCgkJdmFyIGNvbHMgOj0gUGFja2VkQ29sb3JBcnJheSgpCgkJY29s
-cy5yZXNpemUoKGRbInZlcnRpY2VzIl0gYXMgUGFja2VkVmVjdG9yM0FycmF5KS5zaXplKCkpCgkJ
-Y29scy5maWxsKGJhc2VfY29sb3JzLmdldChwYXJ0LCBDb2xvci5XSElURSkpCgkJdmFyIG1hc2sg
-Oj0gUGFja2VkRmxvYXQzMkFycmF5KCkKCQltYXNrLnJlc2l6ZShjb2xzLnNpemUoKSkKCQlkWyJj
-b2xvcnMiXSA9IGNvbHMKCQlkWyJtYXNrIl0gPSBtYXNrCgkJZGlydHlbcGFydF0gPSB0cnVlCgoK
-ZnVuYyBwYWludF9jb3VudCgpIC0+IGludDoKCXJldHVybiB1bmRvX3N0YWNrLnNpemUoKQoKCmZ1
-bmMgc2V0X3BhaW50X2hhcmRuZXNzKHY6IGZsb2F0KSAtPiB2b2lkOgoJcGFpbnRfaGFyZG5lc3Mg
-PSBjbGFtcGYodiwgMC4wLCAxLjApCgoKIyAtLS0gcnVudGltZSBhcGkgLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCmZ1bmMgc2V0X3Nt
-b290aG5lc3ModjogaW50KSAtPiB2b2lkOgoJc21vb3RobmVzcyA9IG1heCgwLCB2KQoJZm9yIHBh
-cnQgaW4gc3BlY3M6CgkJX2FwcGx5X21lc2gocGFydCkKCV9yZWJ1aWxkX2RldGFpbHMoKQoKCmZ1
-bmMgc2V0X2hhaXIoc3R5bGU6IFN0cmluZykgLT4gdm9pZDoKCWhhaXIgPSBzdHlsZQoJX3JlYnVp
-bGRfaGFpcigpCgoKZnVuYyBzZXRfaGFpcl9jb2xvcihjOiBDb2xvcikgLT4gdm9pZDoKCWhhaXJf
-Y29sb3IgPSBjCglfcmVidWlsZF9oYWlyKCkKCgpmdW5jIHNldF9wcm9wKHByb3BfbmFtZTogU3Ry
-aW5nKSAtPiB2b2lkOgoJcHJvcCA9IHByb3BfbmFtZQoJX3JlYnVpbGRfcHJvcCgpCgoKZnVuYyBo
-aWdobGlnaHQocGFydDogU3RyaW5nKSAtPiB2b2lkOgoJaWYgaXNfZ2hvc3Q6CgkJcmV0dXJuCglm
-b3IgcCBpbiBtYXRlcmlhbHM6CgkJdmFyIG0gPSBtYXRlcmlhbHNbcF0KCQlpZiBtIGlzIFN0YW5k
-YXJkTWF0ZXJpYWwzRDoKCQkJaWYgcCA9PSBwYXJ0OgoJCQkJbS5lbWlzc2lvbl9lbmFibGVkID0g
-dHJ1ZQoJCQkJbS5lbWlzc2lvbiA9IENvbG9yKDEuMCwgMC41NSwgMC4xNSkKCQkJCW0uZW1pc3Np
-b25fZW5lcmd5X211bHRpcGxpZXIgPSAxLjEKCQkJZWxzZToKCQkJCW0uZW1pc3Npb25fZW5hYmxl
-ZCA9IGZhbHNlCgkJCQltLmVtaXNzaW9uX2VuZXJneV9tdWx0aXBsaWVyID0gMC4wCgoKZnVuYyBz
-ZXRfZ2hvc3RfY29sb3IoYzogQ29sb3IpIC0+IHZvaWQ6CglnaG9zdF9jb2xvciA9IGMKCWZvciBw
-YXJ0IGluIG1hdGVyaWFsczoKCQl2YXIgbSA9IG1hdGVyaWFsc1twYXJ0XQoJCWlmIG0gaXMgU3Rh
-bmRhcmRNYXRlcmlhbDNEOgoJCQltLmFsYmVkb19jb2xvciA9IGMKCWZvciBtIGluIGRldGFpbF9t
-YXRlcmlhbHM6CgkJaWYgaXNfaW5zdGFuY2VfdmFsaWQobSk6CgkJCW0uYWxiZWRvX2NvbG9yID0g
-YwoKCmZ1bmMgc2V0X3BhcnRfY29sb3IocGFydDogU3RyaW5nLCBjOiBDb2xvcikgLT4gdm9pZDoK
-CWlmIGlzX2dob3N0IG9yIG5vdCBwYWludC5oYXMocGFydCk6CgkJcmV0dXJuCgliYXNlX2NvbG9y
-c1twYXJ0XSA9IGMKCXZhciBkOiBEaWN0aW9uYXJ5ID0gcGFpbnRbcGFydF0KCXZhciBjb2xzOiBQ
-YWNrZWRDb2xvckFycmF5ID0gZFsiY29sb3JzIl0KCXZhciBtYXNrOiBQYWNrZWRGbG9hdDMyQXJy
-YXkgPSBkWyJtYXNrIl0KCWZvciBpIGluIGNvbHMuc2l6ZSgpOgoJCWlmIG1hc2tbaV0gPCAwLjAy
-OgoJCQljb2xzW2ldID0gYwoJZFsiY29sb3JzIl0gPSBjb2xzCglkaXJ0eVtwYXJ0XSA9IHRydWUK
-CgpmdW5jIGJ1Y2tldF9maWxsKHBhcnQ6IFN0cmluZywgYzogQ29sb3IpIC0+IHZvaWQ6CglpZiBp
-c19naG9zdCBvciBub3QgcGFpbnQuaGFzKHBhcnQpOgoJCXJldHVybgoJYmVnaW5fc3Ryb2tlKHBh
-cnQpCgl2YXIgZDogRGljdGlvbmFyeSA9IHBhaW50W3BhcnRdCgl2YXIgY29scyA6PSBQYWNrZWRD
-b2xvckFycmF5KCkKCWNvbHMucmVzaXplKChkWyJ2ZXJ0aWNlcyJdIGFzIFBhY2tlZFZlY3RvcjNB
-cnJheSkuc2l6ZSgpKQoJY29scy5maWxsKGMpCgl2YXIgbWFzayA6PSBQYWNrZWRGbG9hdDMyQXJy
-YXkoKQoJbWFzay5yZXNpemUoY29scy5zaXplKCkpCglkWyJjb2xvcnMiXSA9IGNvbHMKCWRbIm1h
-c2siXSA9IG1hc2sKCWJhc2VfY29sb3JzW3BhcnRdID0gYwoJZGlydHlbcGFydF0gPSB0cnVlCgoK
-ZnVuYyBwYXJ0X2NvbG9yKHBhcnQ6IFN0cmluZykgLT4gQ29sb3I6CglyZXR1cm4gYmFzZV9jb2xv
-cnMuZ2V0KHBhcnQsIENvbG9yLldISVRFKQoKCmZ1bmMgd29ybGRfdG9fcGFydF9sb2NhbChwYXJ0
-OiBTdHJpbmcsIHdvcmxkOiBWZWN0b3IzKSAtPiBWZWN0b3IzOgoJaWYgbm90IG1lc2hfbm9kZXMu
-aGFzKHBhcnQpOgoJCXJldHVybiB3b3JsZAoJdmFyIG1pOiBNZXNoSW5zdGFuY2UzRCA9IG1lc2hf
-bm9kZXNbcGFydF0KCXJldHVybiBtaS5nbG9iYWxfdHJhbnNmb3JtLmFmZmluZV9pbnZlcnNlKCkg
-KiB3b3JsZAoKCmZ1bmMgYXBwbHlfcG9zZShwb3NlOiBEaWN0aW9uYXJ5KSAtPiB2b2lkOgoJZm9y
-IHBhcnQgaW4gam9pbnRzOgoJCXZhciBqOiBOb2RlM0QgPSBqb2ludHNbcGFydF0KCQl2YXIgcjog
-RGljdGlvbmFyeSA9IHBvc2UuZ2V0KHBhcnQsIHt9KQoJCWoucm90YXRpb25fZGVncmVlcyA9IFZl
-Y3RvcjMoCgkJCWZsb2F0KHIuZ2V0KCJ4IiwgMC4wKSksCgkJCWZsb2F0KHIuZ2V0KCJ5IiwgMC4w
-KSksCgkJCWZsb2F0KHIuZ2V0KCJ6IiwgMC4wKSkpCgoKZnVuYyByZWFkX3Bvc2UoKSAtPiBEaWN0
-aW9uYXJ5OgoJdmFyIHBvc2UgOj0ge30KCWZvciBwYXJ0IGluIFBBUlRfTElTVDoKCQlpZiBub3Qg
-am9pbnRzLmhhcyhwYXJ0KToKCQkJY29udGludWUKCQl2YXIgcjogVmVjdG9yMyA9IChqb2ludHNb
-cGFydF0gYXMgTm9kZTNEKS5yb3RhdGlvbl9kZWdyZWVzCgkJcG9zZVtwYXJ0XSA9IHsieCI6IHIu
-eCwgInkiOiByLnksICJ6Ijogci56fQoJcmV0dXJuIHBvc2UKCgpmdW5jIHJlYWRfY29sb3JzKCkg
-LT4gRGljdGlvbmFyeToKCXZhciBjb2xzIDo9IHt9Cglmb3IgcGFydCBpbiBQQVJUX0xJU1Q6CgkJ
-aWYgYmFzZV9jb2xvcnMuaGFzKHBhcnQpOgoJCQljb2xzW3BhcnRdID0gYmFzZV9jb2xvcnNbcGFy
-dF0KCXJldHVybiBjb2xzCgoKZnVuYyBhcHBseV9mcmFtZShmcmFtZTogRGljdGlvbmFyeSkgLT4g
-dm9pZDoKCWFwcGx5X3Bvc2UoZnJhbWUuZ2V0KCJwb3NlIiwge30pKQoJaWYgaXNfZ2hvc3Q6CgkJ
-cmV0dXJuCgl2YXIgY29sczogRGljdGlvbmFyeSA9IGZyYW1lLmdldCgiY29sb3JzIiwge30pCglm
-b3IgcGFydCBpbiBjb2xzOgoJCXNldF9wYXJ0X2NvbG9yKHBhcnQsIENvbG9yKGNvbHNbcGFydF0p
-KQoKCmZ1bmMgdHJpYW5nbGVfY291bnQoKSAtPiBpbnQ6Cgl2YXIgdG90YWwgOj0gMAoJZm9yIHBh
-cnQgaW4gcGFpbnQ6CgkJdG90YWwgKz0gKHBhaW50W3BhcnRdWyJpbmRpY2VzIl0gYXMgUGFja2Vk
-SW50MzJBcnJheSkuc2l6ZSgpIC8gMwoJcmV0dXJuIHRvdGFsCg==
+extends Node3D
+
+# ForgeCharacter - the chunky toy figure, built entirely in code.
+#
+# Joint pivots match the classic R6 layout (root, torso, head, two arms, two
+# legs) so rotating a joint swings the limb from its shoulder or hip.
+#
+# Painting is stored in the vertex colours of each part's geometry: the brush is
+# measured in 3D space, so strokes are seamless over round parts and away from
+# any UV seam or pole. Nothing here needs a big custom shader, which is what
+# keeps it working on old 32-bit phones.
+
+const MeshKit := preload("res://scripts/meshkit.gd")
+
+const PART_LIST := ["head", "torso", "armL", "armR", "legL", "legR"]
+const SEGMENTS := 22
+const MAX_UNDO := 20
+
+const C_SKIN := Color("#f5cd30")
+const C_SHIRT := Color("#0d69ac")
+const C_PANTS := Color("#3b82f6")
+const C_SHOE := Color("#1e293b")
+const C_DARK := Color("#111318")
+const C_WHITE := Color("#ffffff")
+
+var is_ghost := false
+var ghost_solor := Color(1.0, 0.30, 0.34, 0.22)
+var smoothness := 3
+var hair := "spiky"
+var hair_color := Color("#8b5a2b")
+var prop := "none"
+var paint_hardness := 0.9
+
+var joints := {}
+var mesh_nodes := {}
+var materials := {}
+var specs := {}
+var paint := {}
+var base_colors := {}
+var undo_stack: Array = []
+
+var dirty := {}
+var detail_nodes: Array = []
+var detail_materials: Array = []
+
+
+func _ready() -> void:
+	build()
+
+
+func build() -> void:
+	for c in get_children():
+		c.queue_free()
+	joints.clear()
+	mesh_nodes.clear()
+	materials.clear()
+	specs.clear()
+	paint.clear()
+	base_colors.clear()
+	undo_stack.clear()
+	dirty.clear()
+	detail_nodes.clear()
+	detail_materials.clear()
+
+	# --- skeleton -----------------------------------------------------------
+	var torso_j := _joint("torso", self, Vector3(0.0, 2.0, 0.0))
+	var head_j := _joint("head", torso_j, Vector3(0.0, 2.6, 0.0))
+	var arm_l := _joint("armL", torso_j, Vector3(-1.45, 2.0, 0.0))
+	var arm_r := _joint("armR", torso_j, Vector3(1.45, 2.0, 0.0))
+	var leg_l := _joint("legL", self, Vector3(-0.5, 2.0, 0.0))
+	var leg_r := _joint("legR", self, Vector3(0.5, 2.0, 0.0))
+
+	# --- paintable parts ---------------------------------------------------
+	_add_part("torso", torso_j, Vector3(2.0, 2.0, 1.0), Vector3(0.0, 1.0, 0.0), C_SHIRT)
+	_add_part("head", head_j, Vector3(1.34, 1.3, 1.34), Vector3.ZERO, C_SKIN)
+	_add_part("armL", arm_l, Vector3(0.86, 2.0, 0.94), Vector3(0.0, -1.0, 0.0), C_SKIN)
+	_add_part("armR", arm_r, Vector3(0.86, 2.0, 0.94), Vector3(0.0, -1.0, 0.0), C_SKIN)
+	_add_part("legL", leg_l, Vector3(0.95, 2.0, 1.0), Vector3(0.0, -1.0, 0.0), C_PANTS)
+	_add_part("legR", leg_r, Vector3(0.95, 2.0, 1.0), Vector3(0.0, -1.0, 0.0), C_PANTS)
+
+	_rebuild_details()
+
+
+# --- materials -------------------------------------------------------------
+
+func _make_color_material(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	m.roughness = 0.6
+	m.metallic = 0.0
+	m.cull_mode = BaseMaterial3D.CULL_BACK
+	if is_ghost:
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_BACK
+		m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	return m
+
+
+func _make_part_material() -> StandardMaterial3D:
+	if is_ghost:
+		return _make_color_material(ghost_color)
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 0.62
+	m.metallic = 0.0
+	# Front faces only: keeps the model looking solid (no see-through backfaces)
+	# while the mesh kit's winding check keeps every face front-facing.
+	m.cull_mode = BaseMaterial3D.CULL_BACK
+	return m
+
+
+# --- construction ----------------------------------------------------------
+
+func _joint(part: String, parent: Node3D, pos: Vector3) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.name = part
+	pivot.position = pos
+	parent.add_child(pivot)
+	joints[part] = pivot
+	return pivot
+
+
+func _roundness(part: String = "") -> float:
+	var r := clampf(float(smoothness) / 5.0, 0.0, 1.0) * 0.85
+	if part == "head":
+		r += 0.12
+	return clampf(r, 0.0, 1.0)
+
+
+func _add_part(part: String, joint: Node3D, size: Vector3, offset: Vector3, color: Color) -> void:
+	var mi := MeshInstance3D.new()
+	mi.name = part
+	mi.position = offset
+	joint.add_child(mi)
+	mesh_nodes[part] = mi
+	specs[part] = {"size": size, "offset": offset}
+	base_colors[part] = color
+	materials[part] = _make_part_material()
+	mi.material_override = materials[part]
+	_apply_mesh(part)
+	_add_collider(joint, part, offset, size)
+
+
+func _apply_mesh(part: String) -> void:
+	if not specs.has(part) or not mesh_nodes.has(part):
+		return
+	var spec: Dictionary = specs[part]
+	var size: Vector3 = spec["size"]
+	var data: Dictionary = MeshKit.rounded_box(size, _roundness(part), SEGMENTS, base_colors[part])
+	var verts: PackedVector3Array = data["vertices"]
+	var old = paint.get(part, null)
+	if old != null and (old["colors"] as PackedColorArray).size() == verts.size():
+		# keep the art when only the roundness changed
+		data["colors"] = old["colors"]
+		data["mask"] = old["mask"]
+	else:
+		var mask := PackedFloat32Array()
+		mask.resize(verts.size())
+		data["mask"] = mask
+	data["mesh"] = null
+	paint[part] = data
+	_upload(part)
+
+
+func _upload(part: String) -> void:
+	var d = paint.get(part, null)
+	if d == null or not mesh_nodes.has(part):
+		return
+	d["arrays"][Mesh.ARRAY_COLOR] = d["colors"]
+	var mi: MeshInstance3D = mesh_nodes[part]
+	# Always build a fresh ArrayMesh. Reusing one ArrayMesh through
+	# clear_surfaces()/add_surface_from_arrays() leaves the GL Compatibility
+	# rendering server with stale vertex data (normals/colours), which shows up
+	# as black or brown surfaces when the model is rotated.
+	var mesh = MeshKit.build_mesh(d["arrays"])
+	d["mesh"] = mesh
+	mi.mesh = mesh
+
+
+func _add_collider(joint: Node3D, part: String, offset: Vector3, size: Vector3) -> void:
+	if is_ghost:
+		return
+	var body := StaticBody3D.new()
+	body.name = part + "_body"
+	body.set_meta("part", part)
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size * 0.96
+	cs.shape = shape
+	cs.position = offset
+	body.add_child(cs)
+	joint.add_child(body)
+
+
+func _add_detail(parent: Node3D, data: Dictionary, pos: Vector3, color: Color, scale_v: Vector3 = Vector3.ONE) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var mat := _make_color_material(color)
+	detail_materials.append(mat)
+	mi.mesh = MeshKit.build_mesh(data["arrays"])
+	mi.material_override = mat
+	mi.position = pos
+	mi.scale = scale_v
+	parent.add_child(mi)
+	detail_nodes.append(mi)
+	return mi
+
+
+func _rebuild_details() -> void:
+	for n in detail_nodes:
+		if is_instance_valid(n):
+			n.queue_free()
+	detail_nodes.clear()
+	detail_materials.clear()
+	if not joints.has("head"):
+		return
+
+	var torso_j: Node3D = joints["torso"]
+	var head_j: Node3D = joints["head"]
+	var arm_r: Node3D = joints["armR"]
+
+	if not is_ghost:
+		# shirt stripe down the front
+		_add_detail(torso_j, MeshKit.rounded_box(Vector3(0.26, 1.7, 0.14), 0.5, 8, C_WHITE),
+			Vector3(0.0, 1.0, 0.48), C_WHITE)
+
+	# hands and shoes
+	for arm in ["armL", "armR"]:
+		if joints.has(arm):
+			_add_detail(joints[arm], MeshKit.ball(0.27, 14, 10, C_SKIN), Vector3(0.0, -2.05, 0.0), C_SKIN,
+				Vector3(1.0, 0.95, 1.0))
+	for leg in ["legL", "legR"]:
+		if joints.has(leg):
+			_add_detail(joints[leg], MeshKit.rounded_box(Vector3(0.98, 0.38, 1.18), 0.45, 10, C_SHOE),
+				Vector3(0.0, -1.83, 0.07), C_SHOE)
+
+	# face - the head front surface is at z = 0.67, so everything sits proud of it
+	var eye := MeshKit.ball(0.105, 12, 8, C_DARK)
+	var glint := MeshKit.ball(0.032, 8, 6, C_WHITE)
+	for sx in [-1.0, 1.0]:
+		_add_detail(head_j, eye, Vector3(0.23 * sx, 0.12, 0.63), C_DARK, Vector3(1.0, 1.25, 0.6))
+		_add_detail(head_j, glint, Vector3(0.2 * sx, 0.18, 0.69), C_WHITE)
+	# smile made of three dots
+	var smile := MeshKit.ball(0.058, 10, 8, C_DARK)
+	_add_detail(head_j, smile, Vector3(-0.115, -0.13, 0.655), C_DARK)
+	_add_detail(head_j, smile, Vector3(0.0, -0.185, 0.66), C_DARK)
+	_add_detail(head_j, smile, Vector3(0.115, -0.13, 0.655), C_DARK)
+	var blush := MeshKit.ball(0.12, 10, 8, Color("#f87171"))
+	for sx in [-1.0, 1.0]:
+		_add_detail(head_j, blush, Vector3(0.44 * sx, -0.04, 0.6), Color("#f87171"), Vector3(1.0, 0.72, 0.45))
+
+	_rebuild_hair()
+	_rebuild_prop()
+
+
+func _rebuild_hair() -> void:
+	for n in detail_nodes.duplicate():
+		if is_instance_valid(n) and n.has_meta("hair"):
+			n.queue_free()
+			detail_nodes.erase(n)
+	if not joints.has("head") or hair == "none":
+		return
+	var head_j: Node3D = joints["head"]
+	var mat := _make_color_material(hair_color)
+	detail_materials.append(mat)
+
+	var cap := MeshInstance3D.new()
+	cap.set_meta("hair", true)
+	cap.mesh = MeshKit.build_mesh(MeshKit.ball(0.74, 18, 12, hair_color)["arrays"])
+	cap.material_override = mat
+	cap.position = Vector3(0.0, 0.66, -0.02)
+	cap.scale = Vector3(1.05, 0.5, 1.05)
+	head_j.add_child(cap)
+	detail_nodes.append(cap)
+
+	if hair == "spiky":
+		var spike := MeshKit.cone(0.2, 0.58, hair_color)
+		for i in 7:
+			var a := TAU * float(i) / 7.0
+			var s := MeshInstance3D.new()
+			s.set_meta("hair", true)
+			s.mesh = MeshKit.build_mesh(spike["arrays"])
+			s.material_override = mat
+			s.position = Vector3(cos(a) * 0.3, 0.84, sin(a) * 0.3)
+			s.rotation = Vector3(cos(a) * 0.45, 0.0, -sin(a) * 0.45)
+			head_j.add_child(s)
+			detail_nodes.append(s)
+	elif hair == "bob":
+		for sx in [-1.0, 1.0]:
+			var side := MeshInstance3D.new()
+			side.set_meta("hair", true)
+			side.mesh = MeshKit.build_mesh(MeshKit.ball(0.32, 14, 10, hair_color)["arrays"])
+			side.material_override = mat
+			side.position = Vector3(0.55 * sx, -0.12, 0.02)
+			side.scale = Vector3(0.75, 1.2, 0.9)
+			head_j.add_child(side)
+			detail_nodes.append(side)
+	elif hair == "bun":
+		var bun := MeshInstance3D.new()
+		bun.set_meta("hair", true)
+		bun.mesh = MeshKit.build_mesh(MeshKit.ball(0.28, 14, 10, hair_color)["arrays"])
+		bun.material_override = mat
+		bun.position = Vector3(0.0, 0.62, -0.55)
+		head_j.add_child(bun)
+		detail_nodes.append(bun)
+
+
+func _rebuild_prop() -> void:
+	for n in detail_nodes.duplicate():
+		if is_instance_valid(n) and n.has_meta("prop"):
+			n.queue_free()
+			detail_nodes.erase(n)
+	if prop == "none" or not joints.has("head"):
+		return
+	var head_j: Node3D = joints["head"]
+	var arm_r: Node3D = joints["armR"]
+
+	if prop == "hat":
+		var hat := MeshInstance3D.new()
+		hat.set_meta("prop", true)
+		hat.mesh = MeshKit.build_mesh(MeshKit.cone(0.55, 0.95, Color("#7c3aed"))["arrays"])
+		hat.material_override = _make_color_material(Color("#7c3aed"))
+		detail_materials.append(hat.material_override)
+		hat.position = Vector3(0.0, 0.95, 0.0)
+		head_j.add_child(hat)
+		detail_nodes.append(hat)
+		return
+
+	if prop == "sword":
+		for info in [
+			{"data": MeshKit.rounded_box(Vector3(0.13, 1.5, 0.13), 0.5, 8, Color("#cbd5e1")),
+				"pos": Vector3(0.0, -2.6, 0.0), "col": Color("#cbd5e1")},
+			{"data": MeshKit.rounded_box(Vector3(0.62, 0.14, 0.2), 0.5, 8, Color("#8b5a2b")),
+				"pos": Vector3(0.0, -3.3, 0.0), "col": Color("#8b5a2b")},
+		]:
+			var mi := MeshInstance3D.new()
+			mi.set_meta("prop", true)
+			mi.mesh = MeshKit.build_mesh(info["data"]["arrays"])
+			mi.material_override = _make_color_material(info["col"])
+			detail_materials.append(mi.material_override)
+			mi.position = info["pos"]
+			arm_r.add_child(mi)
+			detail_nodes.append(mi)
+	elif prop == "ball":
+		var ball := MeshInstance3D.new()
+		ball.set_meta("prop", true)
+		ball.mesh = MeshKit.build_mesh(MeshKit.ball(0.32, 16, 12, Color("#fb923c"))["arrays"])
+		ball.material_override = _make_color_material(Color("#fb923c"))
+		detail_materials.append(ball.material_override)
+		ball.position = Vector3(0.0, -2.4, 0.0)
+		arm_r.add_child(ball)
+		detail_nodes.append(ball)
+
+
+# --- painting --------------------------------------------------------------
+
+func _process(_delta: float) -> void:
+	if dirty.is_empty():
+		return
+	for part in dirty.keys():
+		_upload(part)
+	dirty.clear()
+
+
+func begin_stroke(part: String) -> void:
+	if is_ghost or not paint.has(part):
+		return
+	var d: Dictionary = paint[part]
+	undo_stack.push_back({
+		"part": part,
+		"colors": (d["colors"] as PackedColorArray).duplicate(),
+		"mask": (d["mask"] as PackedFloat32Array).duplicate(),
+	})
+	if undo_stack.size() > MAX_UNDO:
+		undo_stack.pop_front()
+
+
+func paint_segment(part: String, a: Vector3, b: Vector3, ra: float, rb: float, col: Color) -> bool:
+	if is_ghost or not paint.has(part):
+		return false
+	var d: Dictionary = paint[part]
+	var verts: PackedVector3Array = d["vertices"]
+	var cols: PackedColorArray = d["colors"]
+	var mask: PackedFloat32Array = d["mask"]
+	var ba: Vector3 = b - a
+	var l2: float = maxf(ba.length_squared(), 0.000001)
+	# "edge" is the share of the brush radius that fades out. A dip pen is
+	# almost solid all the way to its rim, an airbrush fades from the middle.
+	var edge: float = lerpf(0.8, 0.03, clampf(paint_hardness, 0.0, 1.0))
+	var alpha: float = clampf(col.a, 0.0, 1.0)
+	# cheap bounding-sphere reject keeps a stroke light on a slow phone
+	var mid: Vector3 = (a + b) * 0.5
+	var reach: float = maxf(ra, rb) + ba.length() * 0.5
+	var lim: float = reach * reach
+	var changed := false
+	for i in verts.size():
+		var dv: Vector3 = verts[i] - mid
+		if dv.length_squared() > lim:
+			continue
+		var pa: Vector3 = verts[i] - a
+		var h: float = clampf(pa.dot(ba) / l2, 0.0, 1.0)
+		var rr: float = lerpf(ra, rb, h)
+		if rr <= 0.0001:
+			continue
+		var dist: float = (pa - ba * h).length()
+		if dist >= rr:
+			continue
+		var t: float = 1.0 - dist / rr
+		var m: float = 1.0 if t >= edge else smoothstep(0.0, edge, t)
+		m = clampf(m * alpha, 0.0, 1.0)
+		if m <= 0.004:
+			continue
+		var c: Color = cols[i]
+		cols[i] = Color(
+			lerpf(c.r, col.r, m),
+			lerpf(c.g, col.g, m),
+			lerpf(c.b, col.b, m),
+			1.0)
+		mask[i] = maxf(mask[i], m)
+		changed = true
+	if not changed:
+		# a brush smaller than the gaps between vertices should still leave a
+		# dot: colour the single nearest vertex solidly.
+		var best := -1
+		var best_d := 0.0
+		var reach2: float = maxf(reach * 2.4, 0.05)
+		for i in verts.size():
+			var d2: float = (verts[i] - mid).length_squared()
+			if d2 <= reach2 * reach2 and (best < 0 or d2 < best_d):
+				best = i
+				best_d = d2
+		if best >= 0:
+			cols[best] = Color(col.r, col.g, col.b, 1.0)
+			mask[best] = 1.0
+			changed = true
+	if changed:
+		d["colors"] = cols
+		d["mask"] = mask
+		dirty[part] = true
+	return changed
+
+
+func paint_undo() -> bool:
+	if undo_stack.is_empty():
+		return false
+	var e: Dictionary = undo_stack.pop_back()
+	var part: String = e["part"]
+	if not paint.has(part):
+		return false
+	var d: Dictionary = paint[part]
+	d["colors"] = e["colors"]
+	d["mask"] = e["mask"]
+	dirty[part] = true
+	return true
+
+
+func undo_count() -> int:
+	return undo_stack.size()
+
+
+func paint_clear() -> void:
+	for part in PART_LIST:
+		if not paint.has(part):
+			continue
+		begin_stroke(part)
+		var d: Dictionary = paint[part]
+		var cols := PackedColorArray()
+		cols.resize((d["vertices"] as PackedVector3Array).size())
+		cols.fill(base_colors.get(part, Color.WHITE))
+		var mask := PackedFloat32Array()
+		mask.resize(cols.size())
+		d["colors"] = cols
+		d["mask"] = mask
+		dirty[part] = true
+
+
+func paint_count() -> int:
+	return undo_stack.size()
+
+
+func set_paint_hardness(v: float) -> void:
+	paint_hardness = clampf(v, 0.0, 1.0)
+
+
+# --- runtime api -----------------------------------------------------------
+
+func set_smoothness(v: int) -> void:
+	smoothness = max(0, v)
+	for part in specs:
+		_apply_mesh(part)
+	_rebuild_details()
+
+
+func set_hair(style: String) -> void:
+	hair = style
+	_rebuild_hair()
+
+
+func set_hair_color(c: Color) -> void:
+	hair_color = c
+	_rebuild_hair()
+
+
+func set_prop(prop_name: String) -> void:
+	prop = prop_name
+	_rebuild_prop()
+
+
+func highlight(part: String) -> void:
+	if is_ghost:
+		return
+	for p in materials:
+		var m = materials[p]
+		if m is StandardMaterial3D:
+			if p == part:
+				m.emission_enabled = true
+				m.emission = Color(1.0, 0.55, 0.15)
+				m.emission_energy_multiplier = 1.1
+			else:
+				m.emission_enabled = false
+				m.emission_energy_multiplier = 0.0
+
+
+func set_ghost_color(c: Color) -> void:
+	ghost_color = c
+	for part in materials:
+		var m = materials[part]
+		if m is StandardMaterial3D:
+			m.albedo_color = c
+	for m in detail_materials:
+		if is_instance_valid(m):
+			m.albedo_color = c
+
+
+func set_part_color(part: String, c: Color) -> void:
+	if is_ghost or not paint.has(part):
+		return
+	base_colors[part] = c
+	var d: Dictionary = paint[part]
+	var cols: PackedColorArray = d["colors"]
+	var mask: PackedFloat32Array = d["mask"]
+	for i in cols.size():
+		if mask[i] < 0.02:
+			cols[i] = c
+	d["colors"] = cols
+	dirty[part] = true
+
+
+func bucket_fill(part: String, c: Color) -> void:
+	if is_ghost or not paint.has(part):
+		return
+	begin_stroke(part)
+	var d: Dictionary = paint[part]
+	var cols := PackedColorArray()
+	cols.resize((d["vertices"] as PackedVector3Array).size())
+	cols.fill(c)
+	var mask := PackedFloat32Array()
+	mask.resize(cols.size())
+	d["colors"] = cols
+	d["mask"] = mask
+	base_colors[part] = c
+	dirty[part] = true
+
+
+func part_color(part: String) -> Color:
+	return base_colors.get(part, Color.WHITE)
+
+
+func world_to_part_local(part: String, world: Vector3) -> Vector3:
+	if not mesh_nodes.has(part):
+		return world
+	var mi: MeshInstance3D = mesh_nodes[part]
+	return mi.global_transform.affine_inverse() * world
+
+
+func apply_pose(pose: Dictionary) -> void:
+	for part in joints:
+		var j: Node3D = joints[part]
+		var r: Dictionary = pose.get(part, {})
+		j.rotation_degrees = Vector3(
+			float(r.get("x", 0.0)),
+			float(r.get("y", 0.0)),
+			float(r.get("z", 0.0)))
+
+
+func read_pose() -> Dictionary:
+	var pose := {}
+	for part in PART_LIST:
+		if not joints.has(part):
+			continue
+		var r: Vector3 = (joints[part] as Node3D).rotation_degrees
+		pose[part] = {"x": r.x, "y": r.y, "z": r.z}
+	return pose
+
+
+func read_colors() -> Dictionary:
+	var cols := {}
+	for part in PART_LIST:
+		if base_colors.has(part):
+			cols[part] = base_colors[part]
+	return cols
+
+
+func apply_frame(frame: Dictionary) -> void:
+	apply_pose(frame.get("pose", {}))
+	if is_ghost:
+		return
+	var cols: Dictionary = frame.get("colors", {})
+	for part in cols:
+		set_part_color(part, Color(cols[part]))
+
+
+func triangle_count() -> int:
+	var total := 0
+	for part in paint:
+		total += (paint[part]["indices"] as PackedInt32Array).size() / 3
+	return total
