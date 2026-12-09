@@ -24,7 +24,7 @@ const C_DARK := Color("#111318")
 const C_WHITE := Color("#ffffff")
 
 var is_ghost := false
-var ghost_solor := Color(1.0, 0.30, 0.34, 0.22)
+var ghost_color := Color(1.0, 0.30, 0.34, 0.22)
 var smoothness := 3
 var hair := "spiky"
 var hair_color := Color("#8b5a2b")
@@ -171,9 +171,7 @@ func _upload(part: String) -> void:
 	d["arrays"][Mesh.ARRAY_COLOR] = d["colors"]
 	var mi: MeshInstance3D = mesh_nodes[part]
 	# Always build a fresh ArrayMesh. Reusing one ArrayMesh through
-	# clear_surfaces()/add_surface_from_arrays() leaves the GL Compatibility
-	# rendering server with stale vertex data (normals/colours), which shows up
-	# as black or brown surfaces when the model is rotated.
+	# clear_surfaces()/add_surface_from_arra
 	var mesh = MeshKit.build_mesh(d["arrays"])
 	d["mesh"] = mesh
 	mi.mesh = mesh
