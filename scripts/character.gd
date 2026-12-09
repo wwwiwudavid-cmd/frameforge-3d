@@ -171,7 +171,9 @@ func _upload(part: String) -> void:
 	d["arrays"][Mesh.ARRAY_COLOR] = d["colors"]
 	var mi: MeshInstance3D = mesh_nodes[part]
 	# Always build a fresh ArrayMesh. Reusing one ArrayMesh through
-	# clear_surfaces()/add_surface_from_arra
+	# clear_surfaces()/add_surface_from_arrays() leaves the GL Compatibility
+	# rendering server with stale vertex data (normals/colours), which shows up
+	# as black or brown surfaces when the model is rotated.
 	var mesh = MeshKit.build_mesh(d["arrays"])
 	d["mesh"] = mesh
 	mi.mesh = mesh
